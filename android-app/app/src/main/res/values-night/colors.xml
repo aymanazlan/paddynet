@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Night Tech dark mode -->
+    <color name="warning">#FFF87171</color>
+    <color name="pn_primary">#9BE15D</color>
+    <color name="pn_on_primary">#0A2624</color>
+    <color name="pn_primary_container">#1F5A3A</color>
+    <color name="pn_on_primary_container">#D4F5B5</color>
+    <color name="pn_secondary">#E5B84B</color>
+    <color name="pn_on_secondary">#0A2624</color>
+    <color name="pn_secondary_container">#1A4F4A</color>
+    <color name="pn_on_secondary_container">#EAF6F2</color>
+    <color name="pn_tertiary">#3FD6E0</color>
+    <color name="pn_on_tertiary">#0A2624</color>
+    <color name="pn_tertiary_container">#0F4F55</color>
+    <color name="pn_on_tertiary_container">#C9F6F9</color>
+    <color name="pn_background">#0A2624</color>
+    <color name="pn_on_background">#EAF6F2</color>
+    <color name="pn_surface">#0A2624</color>
+    <color name="pn_on_surface">#EAF6F2</color>
+    <color name="pn_on_surface_variant">#A9C7C0</color>
+    <color name="pn_surface_lowest">#071C1A</color>
+    <color name="pn_surface_low">#0E302D</color>
+    <color name="pn_surface_container">#11403C</color>
+    <color name="pn_surface_high">#154843</color>
+    <color name="pn_surface_highest">#1A524D</color>
+    <color name="pn_outline">#4E7D76</color>
+    <color name="pn_outline_variant">#24504B</color>
+    <color name="pn_logo_mark">#9BE15D</color>
+    <color name="pn_logo_grain">#E5B84B</color>
+    <color name="pn_wordmark_text">#EAF6F2</color>
+    <color name="pn_wordmark_accent">#E5B84B</color>
+    <color name="pn_alert_bg">#3A3214</color>
+    <color name="pn_alert_text">#F5E3B0</color>
+    <color name="disease_blb">#60A5FA</color>
+    <color name="disease_blast">#F87171</color>
+    <color name="disease_brown_spot">#D6A06A</color>
+    <color name="disease_normal">#9BE15D</color>
+    <!-- Layer 2 -->
+    <color name="pn_nav_bg">#0E302D</color>
+    <color name="pn_nav_pill">#1F4A2A</color>
+    <color name="pn_hero_bg">#11403C</color>
+    <color name="pn_hero_text">#EAF6F2</color>
+    <color name="pn_hero_button">#9BE15D</color>
+    <color name="pn_hero_button_text">#0A2624</color>
+    <color name="pn_card">#11403C</color>
+    <color name="pn_splash_bg">#0A2624</color>
+    <color name="disease_blb_tint">#173A5C</color>
+    <color name="disease_blast_tint">#4A2222</color>
+    <color name="disease_brown_spot_tint">#43311F</color>
+    <color name="disease_normal_tint">#1F4A2A</color>
+    <color name="risk_medium_text">#E5B84B</color>
+    <color name="risk_medium_bg">#4A3D17</color>
+</resources>

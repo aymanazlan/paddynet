@@ -1,0 +1,338 @@
+<resources>
+    <string name="app_name">PaddyNet</string>
+
+    <!-- Camera -->
+    <string name="camera_hint">Fill the frame with one rice leaf, in good light</string>
+    <string name="tta">TTA</string>
+    <string name="live">Live</string>
+    <string name="capture">Capture</string>
+    <string name="gallery">Gallery</string>
+    <string name="history">History</string>
+    <string name="live_no_leaf">No rice leaf in view</string>
+    <string name="live_result">%1$s · %2$.0f%%</string>
+    <string name="camera_permission_denied">Camera permission is needed to scan leaves. You can still pick a photo from the gallery.</string>
+    <string name="err_camera">Could not start camera: %1$s</string>
+    <string name="err_save_photo">Could not save photo</string>
+    <string name="err_capture_failed">Capture failed: %1$s</string>
+    <string name="err_open_image">Could not open that image</string>
+
+    <!-- Result -->
+    <string name="result_title">Diagnosis</string>
+    <string name="all_classes">All classes</string>
+    <string name="about_disease">About this result</string>
+    <string name="scan_again">Scan another leaf</string>
+    <string name="low_confidence">Not sure. Please retake the photo closer to the leaf, in better light.</string>
+    <string name="disclaimer">PaddyNet is a decision-support tool. Confirm serious infections with an agriculture officer (e.g. DOA or MARDI).</string>
+    <string name="not_leaf_title">No rice leaf detected</string>
+    <string name="not_leaf_body">This photo does not look like a rice leaf. Move closer so one leaf fills most of the frame, then try again.</string>
+    <string name="confidence_fmt">Confidence: %1$.1f%%</string>
+    <string name="meta_tta">TTA: 3 views (original, flip, brightness) · %1$d ms</string>
+    <string name="meta_single">Single view · %1$d ms</string>
+    <string name="err_no_image">No image</string>
+    <string name="err_analysis_failed">Analysis failed: %1$s</string>
+    <string name="err_record_not_found">Record not found</string>
+
+    <!-- Diseases -->
+    <string name="class_0">Bacterial Leaf Blight</string>
+    <string name="class_1">Blast</string>
+    <string name="class_2">Brown Spot</string>
+    <string name="class_3">Normal</string>
+    <string name="disease_info_0">Cause: bacterium Xanthomonas oryzae pv. oryzae.\nSigns: water-soaked, yellow to greyish-white streaks starting from the leaf tip or edges, with wavy margins.\nWhat to do: avoid excess nitrogen, drain flooded fields where possible, remove infected stubble and weeds, and use clean seed and resistant varieties next season.</string>
+    <string name="disease_info_1">Cause: fungus Magnaporthe oryzae (Pyricularia oryzae).\nSigns: diamond or spindle-shaped lesions with grey-white centres and brown borders.\nWhat to do: avoid excess nitrogen, keep fields evenly flooded, and if it is spreading, apply a recommended fungicide (e.g. tricyclazole) following the label and local extension advice.</string>
+    <string name="disease_info_2">Cause: fungus Bipolaris oryzae (Cochliobolus miyabeanus).\nSigns: small oval brown spots, often with a grey centre and yellow halo.\nWhat to do: it is linked to poor soil nutrition, so correct potassium and silicon levels, use treated seed, and apply a fungicide only when infection is severe.</string>
+    <string name="disease_info_3">No disease symptoms detected. The leaf looks healthy.\nKeep monitoring the field regularly, especially after heavy rain or heavy fertiliser use.</string>
+
+    <!-- History -->
+    <string name="history_empty">No diagnoses yet. Scan a leaf to get started.</string>
+    <string name="clear_history">Clear all</string>
+    <string name="export_csv">Export CSV</string>
+    <string name="export_done">Exported %1$d scans</string>
+    <string name="export_failed">Export failed</string>
+    <string name="history_item_conf">%1$.1f%% confidence</string>
+    <string name="delete_one_msg">Delete this diagnosis?</string>
+    <string name="delete_all_msg">Delete all diagnosis history?</string>
+    <string name="delete">Delete</string>
+    <string name="delete_all">Delete all</string>
+    <string name="cancel">Cancel</string>
+
+    <!-- Home / dashboard -->
+    <string name="home_greeting">Welcome to PaddyNet</string>
+    <string name="home_greeting_name">Hello, %1$s</string>
+    <string name="home_subtitle">Rice leaf disease detection</string>
+    <string name="scan_leaf">Scan a leaf</string>
+    <string name="stat_total">Total scans</string>
+    <string name="stat_healthy">Healthy</string>
+    <string name="stat_avg_conf">Avg confidence</string>
+    <string name="breakdown_title">Disease breakdown</string>
+    <string name="recent_title">Recent scans</string>
+    <string name="recent_empty">No scans yet.</string>
+    <string name="explore_title">Explore</string>
+    <string name="nav_library">Disease library</string>
+    <string name="nav_news">News and advice</string>
+    <string name="nav_outbreak">Outbreak map</string>
+    <string name="nav_profile">Profile</string>
+    <string name="view_map">View map</string>
+    <string name="outbreak_alert_fmt">Possible %1$s outbreak: %2$d scans within %3$d m in the last %4$d days. Based on your scans only.</string>
+
+    <!-- Profile -->
+    <string name="profile_title">Profile</string>
+    <string name="profile_name">Your name</string>
+    <string name="profile_location">Farm or area</string>
+    <string name="profile_language">Language</string>
+    <string name="lang_en">English</string>
+    <string name="lang_ms">Bahasa Melayu</string>
+    <string name="profile_tta_default">Use TTA for scans</string>
+    <string name="profile_save_location">Save location with scans</string>
+    <string name="profile_save_location_hint">Used for the Outbreak map. Sent online only if you share scan results.</string>
+    <string name="profile_save">Save profile</string>
+    <string name="profile_saved">Profile saved</string>
+    <string name="profile_about">About</string>
+    <!-- No format arguments here, so the % signs are safe; the version is added in code -->
+    <string name="about_text" formatted="false">MobileNetV4-Small, 4 classes\nTest accuracy 94.92% (95.62% with TTA)\nPhotos stay on this phone. Results are shared only if you turn it on.</string>
+    <string name="location_permission_denied">Location permission was not given, so scans will not be tagged.</string>
+
+    <!-- Library -->
+    <string name="library_title">Disease library</string>
+    <string name="photo_tips_title">Tips for a good photo</string>
+    <string name="photo_tips">• Fill most of the frame with one leaf.\n• Use daylight and avoid harsh shadows.\n• Keep the leaf in focus and hold the phone steady.\n• Avoid wet, dirty or very distant shots.\n• Scan several leaves from the same plant.</string>
+
+    <!-- News -->
+    <string name="news_title">News and advice</string>
+    <string name="news_intro">Official sources for rice disease news and advice. Links open in your browser. PaddyNet does not show live outbreak data.</string>
+    <string name="link_open">Open</string>
+    <string name="news_mardi_title">MARDI</string>
+    <string name="news_mardi_desc">Malaysian Agricultural Research and Development Institute: paddy research and advice.</string>
+    <string name="news_doa_title">Department of Agriculture (DOA)</string>
+    <string name="news_doa_desc">Plant protection and extension services.</string>
+    <string name="news_kpkm_title">Ministry of Agriculture and Food Security</string>
+    <string name="news_kpkm_desc">Announcements and policies for the paddy sector.</string>
+    <string name="news_bernama_title">Bernama</string>
+    <string name="news_bernama_desc">National news agency. Search for paddy or padi news.</string>
+    <string name="news_irri_title">IRRI Rice Knowledge Bank</string>
+    <string name="news_irri_desc">Guides on rice diseases and crop management.</string>
+    <string name="news_google_title">Latest paddy disease news</string>
+    <string name="news_google_desc">News search for paddy diseases in Malaysia.</string>
+
+    <!-- Outbreak map -->
+    <string name="outbreak_title">Outbreak map</string>
+    <string name="outbreak_summary_fmt">%1$d tagged scans, %2$d diseased</string>
+    <string name="outbreak_none">No alert. An alert appears when 3 or more scans of the same disease are within 1 km in 14 days.</string>
+    <string name="outbreak_empty">No tagged scans yet. Turn on \"Save location with scans\" in Profile, then scan some leaves outdoors.</string>
+    <string name="outbreak_disclaimer">Based only on scans made with this app on this phone. This is not official outbreak data.</string>
+
+    <!-- Layer 2 -->
+    <string name="nav_home">Home</string>
+    <string name="nav_history">History</string>
+    <string name="nav_scan">Scan</string>
+    <string name="nav_library_short">Library</string>
+    <string name="nav_profile_short">Profile</string>
+    <string name="greet_morning">Good morning</string>
+    <string name="greet_afternoon">Good afternoon</string>
+    <string name="greet_evening">Good evening</string>
+    <string name="greet_with_name">%1$s, %2$s</string>
+    <string name="hero_title">Check your paddy\nin seconds</string>
+    <string name="outbreak_title_fmt">Possible %1$s outbreak</string>
+    <string name="outbreak_body_fmt">%1$d scans within %2$d m in %3$d days. Based on your scans only.</string>
+    <string name="map_short">Map</string>
+    <string name="shortcut_news">Paddy news</string>
+    <string name="see_all">See all</string>
+    <string name="theme_toggle">Switch light or dark mode</string>
+    <string name="profile_appearance">Appearance</string>
+    <string name="theme_system">System</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+    <string name="detected_label">Disease detected</string>
+    <string name="healthy_label">Healthy leaf</string>
+    <string name="leaf_check_passed">Leaf check passed</string>
+    <string name="leaf_check_failed">Leaf check failed</string>
+    <string name="other_classes">Other possibilities</string>
+    <string name="learn_more">Learn more</string>
+    <string name="confidence_short">%1$.1f%%</string>
+    <string name="filter_all">All</string>
+    <string name="today">Today</string>
+    <string name="yesterday">Yesterday</string>
+    <string name="filter_empty">No scans for this disease yet.</string>
+    <string name="library_subtitle">The 4 classes PaddyNet can detect. Tap a card for details.</string>
+    <string name="pathogen_0">Xanthomonas oryzae pv. oryzae · Bacteria</string>
+    <string name="pathogen_1">Magnaporthe oryzae · Fungus</string>
+    <string name="pathogen_2">Bipolaris oryzae · Fungus</string>
+    <string name="pathogen_3">Healthy leaf · No disease</string>
+    <string name="symptom_0">Yellow to white stripes that start at the leaf tip and edges.</string>
+    <string name="symptom_1">Diamond-shaped spots with grey centres and brown edges.</string>
+    <string name="symptom_2">Small oval brown spots, often with a yellow ring.</string>
+    <string name="symptom_3">Even green colour with no spots or stripes.</string>
+    <string name="torch">Flashlight</string>
+    <string name="back">Back</string>
+
+    <!-- Layer 3 -->
+    <string name="analysing">Analysing leaf…</string>
+    <string name="analysing_hint">Checking for Blast, Brown Spot and Blight</string>
+    <string name="onboarding_skip">Skip</string>
+    <string name="onboarding_next">Next</string>
+    <string name="onboarding_start">Get started</string>
+    <string name="onboarding_name_hint">Your name (optional)</string>
+    <string name="onboarding_title_1">Welcome to PaddyNet</string>
+    <string name="onboarding_body_1">Spot rice leaf diseases in seconds, right in your paddy field.</string>
+    <string name="onboarding_title_2">Scan one leaf</string>
+    <string name="onboarding_body_2">Fill the frame with one leaf in daylight. PaddyNet checks for Bacterial Leaf Blight, Blast and Brown Spot.</string>
+    <string name="onboarding_title_3">Offline and private</string>
+    <string name="onboarding_body_3">The AI runs on your phone, so it works without internet. Your photos never leave this phone. Sharing results online is optional.</string>
+    <string name="share_title">Online sharing</string>
+    <string name="share_switch">Share my scan results</string>
+    <string name="share_hint">Helps track disease outbreaks across areas. Sends the disease, confidence, your area and (if location is on) a rough location. Never your photos or your name.</string>
+    <string name="share_not_setup">Online sharing is not set up in this version of the app.</string>
+    <string name="share_dialog_title">Share scan results?</string>
+    <string name="share_dialog_body">PaddyNet will send each new result to the PaddyNet database when you have internet:
+
+• disease and confidence
+• date and time
+• your farm or area (from Profile)
+• rough location, only if \"Save location with scans\" is on
+
+Your photos and name are never sent. Scanning still works offline. You can turn this off at any time.</string>
+    <string name="share_dialog_new">Share new scans</string>
+    <string name="share_dialog_all">Share all (%1$d)</string>
+    <string name="share_status">Sent: %1$d · Waiting: %2$d · Failed: %3$d</string>
+    <string name="share_last_sent">Last sent: %1$s</string>
+    <string name="share_never_sent">Nothing sent yet</string>
+    <string name="share_send_now">Send now</string>
+    <string name="share_send_queued">Will send when you have internet</string>
+    <string name="share_error">Last error: %1$s</string>
+    <string name="feedback_title">Was this result right?</string>
+    <string name="feedback_hint">Your answer helps check how well PaddyNet works in real fields.</string>
+    <string name="feedback_yes">Yes, it\'s right</string>
+    <string name="feedback_no">No, it\'s wrong</string>
+    <string name="feedback_pick">What is it really?</string>
+    <string name="feedback_not_sure">Not sure</string>
+    <string name="feedback_said_correct">You said this result is right.</string>
+    <string name="feedback_said_wrong">You said it is really: %1$s</string>
+    <string name="feedback_said_unsure">You said this result is wrong (not sure what it is).</string>
+    <string name="feedback_change">Change</string>
+    <string name="feedback_thanks">Thanks! Your answer is saved.</string>
+
+    <!-- Review 1 -->
+    <string name="section_account">Account</string>
+    <string name="section_scanning">Scanning</string>
+    <string name="section_privacy">Privacy and data</string>
+    <string name="profile_theme">Theme</string>
+    <string name="profile_tta_hint">Checks 3 versions of each photo for a steadier result. Slightly slower.</string>
+    <string name="profile_no_name">Set your name below</string>
+    <string name="history_search_hint">Search disease or date</string>
+    <string name="sort">Sort</string>
+    <string name="sort_newest">Newest first</string>
+    <string name="sort_oldest">Oldest first</string>
+    <string name="sort_high">Highest confidence</string>
+    <string name="sort_low">Lowest confidence</string>
+    <string name="sorted_by">Sorted by: %1$s</string>
+    <string name="search_empty">No scans match your search.</string>
+    <string name="deleted_one">Scan deleted</string>
+    <string name="undo">Undo</string>
+    <string name="share_result">Share</string>
+    <string name="save_photo">Save photo</string>
+    <string name="share_note">Checked with PaddyNet</string>
+    <string name="share_text">PaddyNet result: %1$s (%2$.1f%%). Please confirm with an agriculture officer before treating.</string>
+    <string name="share_failed">Could not share the result.</string>
+    <string name="photo_saved">Photo saved to Pictures/PaddyNet</string>
+    <string name="photo_save_failed">Could not save the photo.</string>
+    <string name="tips_title">Tips for a clear scan</string>
+    <string name="tips_body">• Fill the frame with one leaf, about a hand\'s length away.\n• Scan in daylight, out of strong shadow. Use the torch if it is dark.\n• Hold still and tap the leaf on screen to focus.\n• Lay the leaf flat on your palm or a plain background.\n• Wipe off water drops and mud first.</string>
+    <string name="row_account_sub">Your name, farm or area</string>
+    <string name="row_appearance_sub">Theme, language</string>
+    <string name="row_scanning_sub">TTA, tips for a clear scan</string>
+    <string name="row_privacy_sub">Weather, location, online sharing</string>
+    <string name="row_about_sub">Version, model accuracy</string>
+    <string name="setup_title">Finish your profile</string>
+    <string name="setup_body">Add your name and farm area so your scans are easier to follow. <b>Set up</b></string>
+    <string name="setup_dismiss">Close</string>
+
+    <!-- Weather -->
+    <string name="weather_title">Weather</string>
+    <string name="weather_invite">See weather and disease risk for your field.</string>
+    <string name="weather_turn_on">Turn on</string>
+    <string name="weather_refresh">Refresh</string>
+    <string name="weather_offline">Could not get the weather. Check your internet and location, then try again.</string>
+    <string name="weather_loading">Getting the weather…</string>
+    <string name="weather_need_location">Weather needs your location. You can turn it on later in Profile.</string>
+    <string name="weather_attribution">Weather data by Open-Meteo.com (CC BY 4.0). Air quality: CAMS via Open-Meteo.</string>
+    <string name="weather_switch">Use my location for weather</string>
+    <string name="weather_switch_hint">Your location is used on this phone to get the weather (rounded to about 1 km). It is not sent to PaddyNet.</string>
+    <string name="wx_clear">Clear</string>
+    <string name="wx_mostly_clear">Mostly clear</string>
+    <string name="wx_partly_cloudy">Partly cloudy</string>
+    <string name="wx_cloudy">Cloudy</string>
+    <string name="wx_fog">Fog</string>
+    <string name="wx_drizzle">Drizzle</string>
+    <string name="wx_light_rain">Light rain</string>
+    <string name="wx_rain">Rain</string>
+    <string name="wx_heavy_rain">Heavy rain</string>
+    <string name="wx_storm">Thunderstorm</string>
+    <string name="aqi_good">Good</string>
+    <string name="aqi_moderate">Moderate</string>
+    <string name="aqi_sensitive">Unhealthy (sensitive)</string>
+    <string name="aqi_unhealthy">Unhealthy</string>
+    <string name="aqi_very_unhealthy">Very unhealthy</string>
+    <string name="aqi_hazardous">Hazardous</string>
+    <string name="wx_humidity">Humidity</string>
+    <string name="wx_wind">Wind</string>
+    <string name="wx_rain_today">Rain today</string>
+    <string name="wx_air">Air (US AQI)</string>
+    <string name="wx_degrees">%1$d°</string>
+    <string name="wx_feels_like">Feels like %1$d°</string>
+    <string name="wx_high_low">%1$d° / %2$d°</string>
+    <string name="wx_updated">Updated %1$s</string>
+    <string name="wx_percent">%1$d%%</string>
+    <string name="wx_kmh">%1$d km/h</string>
+    <string name="wx_mm">%1$d mm</string>
+    <string name="wx_rain_chance">Rain %1$d%% · %2$d mm</string>
+    <string name="wx_meta_short">Feels %1$d° · Humidity %2$d%%</string>
+    <string name="risk_title">Disease risk from the weather</string>
+    <string name="risk_note">Based on the last 24 hours and the next 2 days of weather. It is a guide to when to check your field, not a diagnosis. Scan a leaf to be sure.</string>
+    <string name="forecast_title">Next 7 days</string>
+    <string name="risk_humid_hours">%1$d very humid hours at %2$d–%3$d °C</string>
+    <string name="risk_rain_wind">Up to %1$d mm rain and %2$d km/h wind in 3 days</string>
+    <string name="risk_high">High</string>
+    <string name="risk_medium">Medium</string>
+    <string name="risk_low">Low</string>
+    <string name="risk_all_low">Disease risk: low</string>
+    <string name="risk_pill">%1$s risk: %2$s</string>
+    <string name="weather_offline_short">No weather yet. Tap to try again.</string>
+    <string name="wx_high_low_words">High %1$d° · Low %2$d°</string>
+    <string name="wx_your_area">Your area (about 1 km)</string>
+    <string name="hero_video_switch">Moving background on Home</string>
+    <string name="hero_video_hint">Plays a short muted paddy video behind the Scan card. Stops on battery saver.</string>
+
+    <!-- Treatment checklist and re-check reminder -->
+    <string name="library_photo_credit">Example photo: Paddy Doctor dataset (the photos PaddyNet learned from).</string>
+    <string name="treat_title">What to do now</string>
+    <string name="treat_progress">%1$d of %2$d done</string>
+    <string name="recheck_ask">Scan this plot again in 7 days to see if it is getting better.</string>
+    <string name="recheck_set">Reminder set for %1$s.</string>
+    <string name="recheck_button">Remind me</string>
+    <string name="recheck_cancel">Cancel</string>
+    <string name="recheck_channel">Re-check reminders</string>
+    <string name="recheck_title">Time to re-check your paddy</string>
+    <string name="recheck_body">A week ago PaddyNet found %1$s. Scan the same plot again to see if it is better.</string>
+    <string name="recheck_need_permission">Allow notifications so PaddyNet can remind you.</string>
+    <string name="recheck_toast">We will remind you in 7 days.</string>
+    <string-array name="treat_0">
+        <item>Stop adding nitrogen (urea) fertiliser for now.</item>
+        <item>Drain standing water from the plot for a few days, if you can.</item>
+        <item>Pull out infected weeds and old stubble around the plot.</item>
+        <item>Do not let water flow from this plot into healthy plots.</item>
+        <item>Tell your nearest DOA office if it spreads quickly.</item>
+    </string-array>
+    <string-array name="treat_1">
+        <item>Hold back nitrogen fertiliser until the plot recovers.</item>
+        <item>Keep the water level even. Do not let the plot dry out.</item>
+        <item>Ask an agriculture officer about a blast fungicide (e.g. tricyclazole).</item>
+        <item>If you spray, follow the label and wear gloves and a mask.</item>
+        <item>Check the plots next to this one in 3 to 5 days.</item>
+    </string-array>
+    <string-array name="treat_2">
+        <item>Ask for a soil test. Brown spot often means weak soil.</item>
+        <item>Add potassium (MOP) fertiliser if the officer advises it.</item>
+        <item>Remove badly spotted leaves and weeds.</item>
+        <item>Spray fungicide only if the spots spread quickly.</item>
+        <item>Use treated seed next season.</item>
+    </string-array>
+</resources>

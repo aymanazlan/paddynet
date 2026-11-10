@@ -1,0 +1,338 @@
+<resources>
+    <string name="app_name">PaddyNet</string>
+
+    <!-- Camera -->
+    <string name="camera_hint">Penuhkan bingkai dengan satu daun padi, dalam cahaya yang baik</string>
+    <string name="tta">TTA</string>
+    <string name="live">Langsung</string>
+    <string name="capture">Tangkap</string>
+    <string name="gallery">Galeri</string>
+    <string name="history">Sejarah</string>
+    <string name="live_no_leaf">Tiada daun padi dalam pandangan</string>
+    <string name="live_result">%1$s · %2$.0f%%</string>
+    <string name="camera_permission_denied">Kebenaran kamera diperlukan untuk mengimbas daun. Anda masih boleh memilih gambar dari galeri.</string>
+    <string name="err_camera">Tidak dapat memulakan kamera: %1$s</string>
+    <string name="err_save_photo">Tidak dapat menyimpan gambar</string>
+    <string name="err_capture_failed">Tangkapan gagal: %1$s</string>
+    <string name="err_open_image">Tidak dapat membuka gambar itu</string>
+
+    <!-- Result -->
+    <string name="result_title">Diagnosis</string>
+    <string name="all_classes">Semua kelas</string>
+    <string name="about_disease">Tentang keputusan ini</string>
+    <string name="scan_again">Imbas daun lain</string>
+    <string name="low_confidence">Kurang pasti. Sila ambil semula gambar lebih dekat dengan daun, dalam cahaya yang lebih baik.</string>
+    <string name="disclaimer">PaddyNet ialah alat sokongan keputusan. Sahkan jangkitan serius dengan pegawai pertanian (cth. DOA atau MARDI).</string>
+    <string name="not_leaf_title">Tiada daun padi dikesan</string>
+    <string name="not_leaf_body">Gambar ini tidak kelihatan seperti daun padi. Dekatkan kamera supaya satu daun memenuhi sebahagian besar bingkai, kemudian cuba lagi.</string>
+    <string name="confidence_fmt">Keyakinan: %1$.1f%%</string>
+    <string name="meta_tta">TTA: 3 paparan (asal, terbalik, kecerahan) · %1$d ms</string>
+    <string name="meta_single">Satu paparan · %1$d ms</string>
+    <string name="err_no_image">Tiada gambar</string>
+    <string name="err_analysis_failed">Analisis gagal: %1$s</string>
+    <string name="err_record_not_found">Rekod tidak ditemui</string>
+
+    <!-- Diseases -->
+    <string name="class_0">Hawar Daun Bakteria</string>
+    <string name="class_1">Karah (Blast)</string>
+    <string name="class_2">Bintik Perang</string>
+    <string name="class_3">Normal (Sihat)</string>
+    <string name="disease_info_0">Punca: bakteria Xanthomonas oryzae pv. oryzae.\nTanda: jalur kuning hingga putih kelabu yang basah pada hujung atau tepi daun, dengan tepi bergelombang.\nTindakan: elakkan baja nitrogen berlebihan, keringkan petak yang bertakung jika boleh, buang tunggul dan rumpai yang dijangkiti, dan gunakan benih bersih serta varieti tahan pada musim akan datang.</string>
+    <string name="disease_info_1">Punca: kulat Magnaporthe oryzae (Pyricularia oryzae).\nTanda: tompok berbentuk berlian atau gelendong dengan pusat putih kelabu dan tepi perang.\nTindakan: elakkan baja nitrogen berlebihan, pastikan petak sentiasa bertakung sekata, dan jika merebak, gunakan racun kulat yang disyorkan (cth. tricyclazole) mengikut label dan nasihat pegawai pertanian.</string>
+    <string name="disease_info_2">Punca: kulat Bipolaris oryzae (Cochliobolus miyabeanus).\nTanda: bintik perang bujur kecil, selalunya berpusat kelabu dan bertepi kuning.\nTindakan: ia berkait dengan nutrien tanah yang lemah, jadi betulkan paras kalium dan silikon, gunakan benih yang dirawat, dan gunakan racun kulat hanya apabila jangkitan teruk.</string>
+    <string name="disease_info_3">Tiada tanda penyakit dikesan. Daun kelihatan sihat.\nTeruskan pemantauan sawah dengan kerap, terutamanya selepas hujan lebat atau penggunaan baja yang banyak.</string>
+
+    <!-- History -->
+    <string name="history_empty">Belum ada diagnosis. Imbas daun untuk bermula.</string>
+    <string name="clear_history">Padam semua</string>
+    <string name="export_csv">Eksport CSV</string>
+    <string name="export_done">%1$d imbasan dieksport</string>
+    <string name="export_failed">Eksport gagal</string>
+    <string name="history_item_conf">%1$.1f%% keyakinan</string>
+    <string name="delete_one_msg">Padam diagnosis ini?</string>
+    <string name="delete_all_msg">Padam semua sejarah diagnosis?</string>
+    <string name="delete">Padam</string>
+    <string name="delete_all">Padam semua</string>
+    <string name="cancel">Batal</string>
+
+    <!-- Home / dashboard -->
+    <string name="home_greeting">Selamat datang ke PaddyNet</string>
+    <string name="home_greeting_name">Helo, %1$s</string>
+    <string name="home_subtitle">Pengesanan penyakit daun padi</string>
+    <string name="scan_leaf">Imbas daun</string>
+    <string name="stat_total">Jumlah imbasan</string>
+    <string name="stat_healthy">Sihat</string>
+    <string name="stat_avg_conf">Purata keyakinan</string>
+    <string name="breakdown_title">Pecahan penyakit</string>
+    <string name="recent_title">Imbasan terkini</string>
+    <string name="recent_empty">Belum ada imbasan.</string>
+    <string name="explore_title">Teroka</string>
+    <string name="nav_library">Pustaka penyakit</string>
+    <string name="nav_news">Berita dan nasihat</string>
+    <string name="nav_outbreak">Peta wabak</string>
+    <string name="nav_profile">Profil</string>
+    <string name="view_map">Lihat peta</string>
+    <string name="outbreak_alert_fmt">Kemungkinan wabak %1$s: %2$d imbasan dalam jarak %3$d m dalam %4$d hari lepas. Berdasarkan imbasan anda sahaja.</string>
+
+    <!-- Profile -->
+    <string name="profile_title">Profil</string>
+    <string name="profile_name">Nama anda</string>
+    <string name="profile_location">Ladang atau kawasan</string>
+    <string name="profile_language">Bahasa</string>
+    <string name="lang_en">English</string>
+    <string name="lang_ms">Bahasa Melayu</string>
+    <string name="profile_tta_default">Guna TTA untuk imbasan</string>
+    <string name="profile_save_location">Simpan lokasi bersama imbasan</string>
+    <string name="profile_save_location_hint">Digunakan untuk Peta wabak. Dihantar dalam talian hanya jika anda berkongsi keputusan imbasan.</string>
+    <string name="profile_save">Simpan profil</string>
+    <string name="profile_saved">Profil disimpan</string>
+    <string name="profile_about">Tentang</string>
+    <!-- No format arguments here, so the % signs are safe; the version is added in code -->
+    <string name="about_text" formatted="false">MobileNetV4-Small, 4 kelas\nKetepatan ujian 94.92% (95.62% dengan TTA)\nGambar kekal dalam telefon ini. Keputusan dikongsi hanya jika anda hidupkan.</string>
+    <string name="location_permission_denied">Kebenaran lokasi tidak diberi, jadi imbasan tidak akan ditanda lokasi.</string>
+
+    <!-- Library -->
+    <string name="library_title">Pustaka penyakit</string>
+    <string name="photo_tips_title">Petua gambar yang baik</string>
+    <string name="photo_tips">• Penuhkan kebanyakan bingkai dengan satu daun.\n• Gunakan cahaya siang dan elakkan bayang yang keras.\n• Pastikan daun fokus dan pegang telefon dengan stabil.\n• Elakkan gambar yang basah, kotor atau terlalu jauh.\n• Imbas beberapa daun daripada pokok yang sama.</string>
+
+    <!-- News -->
+    <string name="news_title">Berita dan nasihat</string>
+    <string name="news_intro">Sumber rasmi untuk berita dan nasihat penyakit padi. Pautan dibuka dalam pelayar anda. PaddyNet tidak memaparkan data wabak secara langsung.</string>
+    <string name="link_open">Buka</string>
+    <string name="news_mardi_title">MARDI</string>
+    <string name="news_mardi_desc">Institut Penyelidikan dan Kemajuan Pertanian Malaysia: penyelidikan dan nasihat padi.</string>
+    <string name="news_doa_title">Jabatan Pertanian (DOA)</string>
+    <string name="news_doa_desc">Perkhidmatan perlindungan tanaman dan pengembangan.</string>
+    <string name="news_kpkm_title">Kementerian Pertanian dan Keterjaminan Makanan</string>
+    <string name="news_kpkm_desc">Pengumuman dan dasar untuk sektor padi.</string>
+    <string name="news_bernama_title">Bernama</string>
+    <string name="news_bernama_desc">Agensi berita kebangsaan. Cari berita padi.</string>
+    <string name="news_irri_title">IRRI Rice Knowledge Bank</string>
+    <string name="news_irri_desc">Panduan tentang penyakit padi dan pengurusan tanaman.</string>
+    <string name="news_google_title">Berita terkini penyakit padi</string>
+    <string name="news_google_desc">Carian berita tentang penyakit padi di Malaysia.</string>
+
+    <!-- Outbreak map -->
+    <string name="outbreak_title">Peta wabak</string>
+    <string name="outbreak_summary_fmt">%1$d imbasan bertanda lokasi, %2$d berpenyakit</string>
+    <string name="outbreak_none">Tiada amaran. Amaran muncul apabila 3 atau lebih imbasan penyakit yang sama berada dalam 1 km dalam 14 hari.</string>
+    <string name="outbreak_empty">Belum ada imbasan bertanda lokasi. Hidupkan \"Simpan lokasi bersama imbasan\" dalam Profil, kemudian imbas beberapa daun di luar.</string>
+    <string name="outbreak_disclaimer">Berdasarkan imbasan yang dibuat dengan aplikasi ini pada telefon ini sahaja. Ini bukan data wabak rasmi.</string>
+
+    <!-- Layer 2 -->
+    <string name="nav_home">Utama</string>
+    <string name="nav_history">Sejarah</string>
+    <string name="nav_scan">Imbas</string>
+    <string name="nav_library_short">Pustaka</string>
+    <string name="nav_profile_short">Profil</string>
+    <string name="greet_morning">Selamat pagi</string>
+    <string name="greet_afternoon">Selamat petang</string>
+    <string name="greet_evening">Selamat malam</string>
+    <string name="greet_with_name">%1$s, %2$s</string>
+    <string name="hero_title">Periksa padi anda\ndalam beberapa saat</string>
+    <string name="outbreak_title_fmt">Kemungkinan wabak %1$s</string>
+    <string name="outbreak_body_fmt">%1$d imbasan dalam %2$d m dalam %3$d hari. Berdasarkan imbasan anda sahaja.</string>
+    <string name="map_short">Peta</string>
+    <string name="shortcut_news">Berita padi</string>
+    <string name="see_all">Lihat semua</string>
+    <string name="theme_toggle">Tukar mod cerah atau gelap</string>
+    <string name="profile_appearance">Paparan</string>
+    <string name="theme_system">Sistem</string>
+    <string name="theme_light">Cerah</string>
+    <string name="theme_dark">Gelap</string>
+    <string name="detected_label">Penyakit dikesan</string>
+    <string name="healthy_label">Daun sihat</string>
+    <string name="leaf_check_passed">Semakan daun lulus</string>
+    <string name="leaf_check_failed">Semakan daun gagal</string>
+    <string name="other_classes">Kemungkinan lain</string>
+    <string name="learn_more">Ketahui lagi</string>
+    <string name="confidence_short">%1$.1f%%</string>
+    <string name="filter_all">Semua</string>
+    <string name="today">Hari ini</string>
+    <string name="yesterday">Semalam</string>
+    <string name="filter_empty">Belum ada imbasan untuk penyakit ini.</string>
+    <string name="library_subtitle">4 kelas yang boleh dikesan oleh PaddyNet. Ketik kad untuk butiran.</string>
+    <string name="pathogen_0">Xanthomonas oryzae pv. oryzae · Bakteria</string>
+    <string name="pathogen_1">Magnaporthe oryzae · Kulat</string>
+    <string name="pathogen_2">Bipolaris oryzae · Kulat</string>
+    <string name="pathogen_3">Daun sihat · Tiada penyakit</string>
+    <string name="symptom_0">Jalur kuning hingga putih yang bermula dari hujung dan tepi daun.</string>
+    <string name="symptom_1">Bintik berbentuk berlian dengan bahagian tengah kelabu dan tepi perang.</string>
+    <string name="symptom_2">Bintik perang bujur yang kecil, selalunya dengan gelang kuning.</string>
+    <string name="symptom_3">Warna hijau sekata tanpa bintik atau jalur.</string>
+    <string name="torch">Lampu suluh</string>
+    <string name="back">Kembali</string>
+
+    <!-- Layer 3 -->
+    <string name="analysing">Menganalisis daun…</string>
+    <string name="analysing_hint">Memeriksa Blast, Bintik Perang dan Hawar</string>
+    <string name="onboarding_skip">Langkau</string>
+    <string name="onboarding_next">Seterusnya</string>
+    <string name="onboarding_start">Mula</string>
+    <string name="onboarding_name_hint">Nama anda (pilihan)</string>
+    <string name="onboarding_title_1">Selamat datang ke PaddyNet</string>
+    <string name="onboarding_body_1">Kesan penyakit daun padi dalam beberapa saat, terus di sawah anda.</string>
+    <string name="onboarding_title_2">Imbas satu daun</string>
+    <string name="onboarding_body_2">Penuhkan bingkai dengan satu daun dalam cahaya siang. PaddyNet memeriksa Hawar Daun Bakteria, Blast dan Bintik Perang.</string>
+    <string name="onboarding_title_3">Luar talian dan peribadi</string>
+    <string name="onboarding_body_3">AI berjalan dalam telefon anda, jadi ia berfungsi tanpa internet. Gambar anda tidak pernah keluar dari telefon ini. Perkongsian keputusan dalam talian adalah pilihan.</string>
+    <string name="share_title">Perkongsian dalam talian</string>
+    <string name="share_switch">Kongsi keputusan imbasan saya</string>
+    <string name="share_hint">Membantu memantau wabak penyakit di setiap kawasan. Menghantar penyakit, keyakinan, kawasan anda dan (jika lokasi dihidupkan) lokasi anggaran. Gambar dan nama anda tidak sekali-kali dihantar.</string>
+    <string name="share_not_setup">Perkongsian dalam talian belum disediakan dalam versi aplikasi ini.</string>
+    <string name="share_dialog_title">Kongsi keputusan imbasan?</string>
+    <string name="share_dialog_body">PaddyNet akan menghantar setiap keputusan baharu ke pangkalan data PaddyNet apabila ada internet:
+
+• penyakit dan keyakinan
+• tarikh dan masa
+• ladang atau kawasan anda (dari Profil)
+• lokasi anggaran, hanya jika \"Simpan lokasi bersama imbasan\" dihidupkan
+
+Gambar dan nama anda tidak sekali-kali dihantar. Imbasan masih berfungsi tanpa internet. Anda boleh mematikannya bila-bila masa.</string>
+    <string name="share_dialog_new">Kongsi imbasan baharu</string>
+    <string name="share_dialog_all">Kongsi semua (%1$d)</string>
+    <string name="share_status">Dihantar: %1$d · Menunggu: %2$d · Gagal: %3$d</string>
+    <string name="share_last_sent">Terakhir dihantar: %1$s</string>
+    <string name="share_never_sent">Belum ada yang dihantar</string>
+    <string name="share_send_now">Hantar sekarang</string>
+    <string name="share_send_queued">Akan dihantar apabila ada internet</string>
+    <string name="share_error">Ralat terakhir: %1$s</string>
+    <string name="feedback_title">Adakah keputusan ini betul?</string>
+    <string name="feedback_hint">Jawapan anda membantu menilai prestasi PaddyNet di sawah sebenar.</string>
+    <string name="feedback_yes">Ya, betul</string>
+    <string name="feedback_no">Tidak, salah</string>
+    <string name="feedback_pick">Sebenarnya penyakit apa?</string>
+    <string name="feedback_not_sure">Tidak pasti</string>
+    <string name="feedback_said_correct">Anda kata keputusan ini betul.</string>
+    <string name="feedback_said_wrong">Anda kata sebenarnya: %1$s</string>
+    <string name="feedback_said_unsure">Anda kata keputusan ini salah (tidak pasti penyakit apa).</string>
+    <string name="feedback_change">Tukar</string>
+    <string name="feedback_thanks">Terima kasih! Jawapan anda disimpan.</string>
+
+    <!-- Review 1 -->
+    <string name="section_account">Akaun</string>
+    <string name="section_scanning">Pengimbasan</string>
+    <string name="section_privacy">Privasi dan data</string>
+    <string name="profile_theme">Tema</string>
+    <string name="profile_tta_hint">Memeriksa 3 versi setiap gambar untuk keputusan yang lebih stabil. Sedikit lebih perlahan.</string>
+    <string name="profile_no_name">Tetapkan nama anda di bawah</string>
+    <string name="history_search_hint">Cari penyakit atau tarikh</string>
+    <string name="sort">Susun</string>
+    <string name="sort_newest">Terbaru dahulu</string>
+    <string name="sort_oldest">Terlama dahulu</string>
+    <string name="sort_high">Keyakinan tertinggi</string>
+    <string name="sort_low">Keyakinan terendah</string>
+    <string name="sorted_by">Disusun ikut: %1$s</string>
+    <string name="search_empty">Tiada imbasan yang sepadan dengan carian anda.</string>
+    <string name="deleted_one">Imbasan dipadam</string>
+    <string name="undo">Buat asal</string>
+    <string name="share_result">Kongsi</string>
+    <string name="save_photo">Simpan gambar</string>
+    <string name="share_note">Diperiksa dengan PaddyNet</string>
+    <string name="share_text">Keputusan PaddyNet: %1$s (%2$.1f%%). Sila sahkan dengan pegawai pertanian sebelum merawat.</string>
+    <string name="share_failed">Tidak dapat berkongsi keputusan.</string>
+    <string name="photo_saved">Gambar disimpan ke Pictures/PaddyNet</string>
+    <string name="photo_save_failed">Tidak dapat menyimpan gambar.</string>
+    <string name="tips_title">Tip untuk imbasan yang jelas</string>
+    <string name="tips_body">• Penuhkan bingkai dengan satu daun, kira-kira sejengkal jauhnya.\n• Imbas pada waktu siang, jauh dari bayang yang gelap. Guna lampu suluh jika gelap.\n• Pegang telefon dengan stabil dan ketik daun pada skrin untuk fokus.\n• Letakkan daun rata di atas tapak tangan atau latar yang kosong.\n• Lap titisan air dan lumpur dahulu.</string>
+    <string name="row_account_sub">Nama anda, ladang atau kawasan</string>
+    <string name="row_appearance_sub">Tema, bahasa</string>
+    <string name="row_scanning_sub">TTA, tip untuk imbasan yang jelas</string>
+    <string name="row_privacy_sub">Cuaca, lokasi, perkongsian dalam talian</string>
+    <string name="row_about_sub">Versi, ketepatan model</string>
+    <string name="setup_title">Lengkapkan profil anda</string>
+    <string name="setup_body">Tambah nama dan kawasan ladang anda supaya imbasan lebih mudah diikuti. <b>Tetapkan</b></string>
+    <string name="setup_dismiss">Tutup</string>
+
+    <!-- Weather -->
+    <string name="weather_title">Cuaca</string>
+    <string name="weather_invite">Lihat cuaca dan risiko penyakit untuk sawah anda.</string>
+    <string name="weather_turn_on">Hidupkan</string>
+    <string name="weather_refresh">Muat semula</string>
+    <string name="weather_offline">Tidak dapat mendapatkan cuaca. Semak internet dan lokasi anda, kemudian cuba lagi.</string>
+    <string name="weather_loading">Mendapatkan cuaca…</string>
+    <string name="weather_need_location">Cuaca memerlukan lokasi anda. Anda boleh menghidupkannya kemudian dalam Profil.</string>
+    <string name="weather_attribution">Data cuaca oleh Open-Meteo.com (CC BY 4.0). Kualiti udara: CAMS melalui Open-Meteo.</string>
+    <string name="weather_switch">Guna lokasi saya untuk cuaca</string>
+    <string name="weather_switch_hint">Lokasi anda digunakan dalam telefon ini untuk mendapatkan cuaca (dibundarkan kira-kira 1 km). Ia tidak dihantar ke PaddyNet.</string>
+    <string name="wx_clear">Cerah</string>
+    <string name="wx_mostly_clear">Kebanyakannya cerah</string>
+    <string name="wx_partly_cloudy">Berawan sebahagian</string>
+    <string name="wx_cloudy">Berawan</string>
+    <string name="wx_fog">Berkabus</string>
+    <string name="wx_drizzle">Gerimis</string>
+    <string name="wx_light_rain">Hujan renyai</string>
+    <string name="wx_rain">Hujan</string>
+    <string name="wx_heavy_rain">Hujan lebat</string>
+    <string name="wx_storm">Ribut petir</string>
+    <string name="aqi_good">Baik</string>
+    <string name="aqi_moderate">Sederhana</string>
+    <string name="aqi_sensitive">Tidak sihat (sensitif)</string>
+    <string name="aqi_unhealthy">Tidak sihat</string>
+    <string name="aqi_very_unhealthy">Sangat tidak sihat</string>
+    <string name="aqi_hazardous">Berbahaya</string>
+    <string name="wx_humidity">Kelembapan</string>
+    <string name="wx_wind">Angin</string>
+    <string name="wx_rain_today">Hujan hari ini</string>
+    <string name="wx_air">Udara (US AQI)</string>
+    <string name="wx_degrees">%1$d°</string>
+    <string name="wx_feels_like">Terasa seperti %1$d°</string>
+    <string name="wx_high_low">%1$d° / %2$d°</string>
+    <string name="wx_updated">Dikemas kini %1$s</string>
+    <string name="wx_percent">%1$d%%</string>
+    <string name="wx_kmh">%1$d km/j</string>
+    <string name="wx_mm">%1$d mm</string>
+    <string name="wx_rain_chance">Hujan %1$d%% · %2$d mm</string>
+    <string name="wx_meta_short">Terasa %1$d° · Kelembapan %2$d%%</string>
+    <string name="risk_title">Risiko penyakit daripada cuaca</string>
+    <string name="risk_note">Berdasarkan cuaca 24 jam lepas dan 2 hari akan datang. Ia panduan bila perlu memeriksa sawah, bukan diagnosis. Imbas daun untuk kepastian.</string>
+    <string name="forecast_title">7 hari akan datang</string>
+    <string name="risk_humid_hours">%1$d jam sangat lembap pada %2$d–%3$d °C</string>
+    <string name="risk_rain_wind">Sehingga %1$d mm hujan dan angin %2$d km/j dalam 3 hari</string>
+    <string name="risk_high">Tinggi</string>
+    <string name="risk_medium">Sederhana</string>
+    <string name="risk_low">Rendah</string>
+    <string name="risk_all_low">Risiko penyakit: rendah</string>
+    <string name="risk_pill">Risiko %1$s: %2$s</string>
+    <string name="weather_offline_short">Belum ada cuaca. Ketik untuk cuba lagi.</string>
+    <string name="wx_high_low_words">Tinggi %1$d° · Rendah %2$d°</string>
+    <string name="wx_your_area">Kawasan anda (kira-kira 1 km)</string>
+    <string name="hero_video_switch">Latar bergerak di Utama</string>
+    <string name="hero_video_hint">Memainkan video sawah pendek tanpa bunyi di belakang kad Imbas. Berhenti semasa penjimat bateri.</string>
+
+    <!-- Treatment checklist and re-check reminder -->
+    <string name="library_photo_credit">Contoh gambar: set data Paddy Doctor (gambar yang digunakan untuk melatih PaddyNet).</string>
+    <string name="treat_title">Apa perlu dibuat sekarang</string>
+    <string name="treat_progress">%1$d daripada %2$d selesai</string>
+    <string name="recheck_ask">Imbas petak ini semula dalam 7 hari untuk melihat sama ada ia semakin baik.</string>
+    <string name="recheck_set">Peringatan ditetapkan pada %1$s.</string>
+    <string name="recheck_button">Ingatkan saya</string>
+    <string name="recheck_cancel">Batal</string>
+    <string name="recheck_channel">Peringatan semakan semula</string>
+    <string name="recheck_title">Masa untuk memeriksa padi anda semula</string>
+    <string name="recheck_body">Seminggu lalu PaddyNet mengesan %1$s. Imbas petak yang sama semula untuk melihat sama ada ia semakin baik.</string>
+    <string name="recheck_need_permission">Benarkan pemberitahuan supaya PaddyNet boleh mengingatkan anda.</string>
+    <string name="recheck_toast">Kami akan mengingatkan anda dalam 7 hari.</string>
+    <string-array name="treat_0">
+        <item>Berhenti menambah baja nitrogen (urea) buat masa ini.</item>
+        <item>Keringkan air bertakung dari petak selama beberapa hari, jika boleh.</item>
+        <item>Cabut rumpai yang dijangkiti dan tunggul lama di sekitar petak.</item>
+        <item>Jangan biarkan air dari petak ini mengalir ke petak yang sihat.</item>
+        <item>Maklumkan pejabat DOA terdekat jika ia merebak dengan cepat.</item>
+    </string-array>
+    <string-array name="treat_1">
+        <item>Tangguhkan baja nitrogen sehingga petak pulih.</item>
+        <item>Pastikan paras air sekata. Jangan biarkan petak kering.</item>
+        <item>Tanya pegawai pertanian tentang racun kulat karah (cth. tricyclazole).</item>
+        <item>Jika menyembur, ikut label dan pakai sarung tangan serta pelitup.</item>
+        <item>Periksa petak bersebelahan dalam 3 hingga 5 hari.</item>
+    </string-array>
+    <string-array name="treat_2">
+        <item>Minta ujian tanah. Bintik perang selalunya bermaksud tanah lemah.</item>
+        <item>Tambah baja kalium (MOP) jika dinasihatkan oleh pegawai.</item>
+        <item>Buang daun yang banyak bintik dan rumpai.</item>
+        <item>Sembur racun kulat hanya jika bintik merebak dengan cepat.</item>
+        <item>Gunakan benih yang dirawat pada musim akan datang.</item>
+    </string-array>
+</resources>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Ring in the page colour so the raised button looks cut out of the bar -->
+    <item>
+        <shape android:shape="oval">
+            <solid android:color="@color/pn_background" />
+        </shape>
+    </item>
+    <item
+        android:bottom="4dp"
+        android:left="4dp"
+        android:right="4dp"
+        android:top="4dp">
+        <shape android:shape="oval">
+            <solid android:color="@color/pn_primary" />
+        </shape>
+    </item>
+</layer-list>

@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- PaddyNet identity: Warm Sawah by day, Night Tech in dark mode.
+         Colours come from values/colors.xml and values-night/colors.xml, so this file is the same for both modes. -->
+    <style name="Base.Theme.PaddyNet" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/pn_primary</item>
+        <item name="colorOnPrimary">@color/pn_on_primary</item>
+        <item name="colorPrimaryContainer">@color/pn_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/pn_on_primary_container</item>
+        <item name="colorSecondary">@color/pn_secondary</item>
+        <item name="colorOnSecondary">@color/pn_on_secondary</item>
+        <item name="colorSecondaryContainer">@color/pn_secondary_container</item>
+        <item name="colorOnSecondaryContainer">@color/pn_on_secondary_container</item>
+        <item name="colorTertiary">@color/pn_tertiary</item>
+        <item name="colorOnTertiary">@color/pn_on_tertiary</item>
+        <item name="colorTertiaryContainer">@color/pn_tertiary_container</item>
+        <item name="colorOnTertiaryContainer">@color/pn_on_tertiary_container</item>
+        <item name="android:colorBackground">@color/pn_background</item>
+        <item name="colorOnBackground">@color/pn_on_background</item>
+        <item name="colorSurface">@color/pn_surface</item>
+        <item name="colorOnSurface">@color/pn_on_surface</item>
+        <item name="colorOnSurfaceVariant">@color/pn_on_surface_variant</item>
+        <item name="colorSurfaceVariant">@color/pn_surface_highest</item>
+        <item name="colorSurfaceContainerLowest">@color/pn_surface_lowest</item>
+        <item name="colorSurfaceContainerLow">@color/pn_surface_low</item>
+        <item name="colorSurfaceContainer">@color/pn_surface_container</item>
+        <item name="colorSurfaceContainerHigh">@color/pn_surface_high</item>
+        <item name="colorSurfaceContainerHighest">@color/pn_surface_highest</item>
+        <item name="colorOutline">@color/pn_outline</item>
+        <item name="colorOutlineVariant">@color/pn_outline_variant</item>
+        <item name="colorError">@color/warning</item>
+        <item name="android:windowSplashScreenBackground" tools:targetApi="31">@color/pn_splash_bg</item>
+        <item name="android:windowSplashScreenAnimatedIcon" tools:targetApi="31">@drawable/ic_launcher_foreground</item>
+        <item name="android:windowAnimationStyle">@style/PaddyNet.ActivityAnimation</item>
+        <item name="android:fontFamily">@font/nunito</item>
+        <item name="fontFamily">@font/nunito</item>
+        <item name="textAppearanceHeadlineMedium">@style/TextAppearance.PaddyNet.HeadlineMedium</item>
+        <item name="textAppearanceHeadlineSmall">@style/TextAppearance.PaddyNet.HeadlineSmall</item>
+        <item name="textAppearanceTitleLarge">@style/TextAppearance.PaddyNet.TitleLarge</item>
+        <item name="textAppearanceTitleMedium">@style/TextAppearance.PaddyNet.TitleMedium</item>
+        <item name="textAppearanceTitleSmall">@style/TextAppearance.PaddyNet.TitleSmall</item>
+        <item name="textAppearanceBodyLarge">@style/TextAppearance.PaddyNet.BodyLarge</item>
+        <item name="textAppearanceBodyMedium">@style/TextAppearance.PaddyNet.BodyMedium</item>
+        <item name="textAppearanceBodySmall">@style/TextAppearance.PaddyNet.BodySmall</item>
+        <item name="textAppearanceLabelLarge">@style/TextAppearance.PaddyNet.LabelLarge</item>
+        <item name="textAppearanceLabelMedium">@style/TextAppearance.PaddyNet.LabelMedium</item>
+        <item name="textAppearanceLabelSmall">@style/TextAppearance.PaddyNet.LabelSmall</item>
+    </style>
+
+    <style name="Theme.PaddyNet" parent="Base.Theme.PaddyNet" />
+
+    <style name="TextAppearance.PaddyNet.HeadlineMedium" parent="TextAppearance.Material3.HeadlineMedium">
+        <item name="android:fontFamily">@font/nunito_extrabold</item>
+        <item name="fontFamily">@font/nunito_extrabold</item>
+    </style>
+
+    <style name="TextAppearance.PaddyNet.HeadlineSmall" parent="TextAppearance.Material3.HeadlineSmall">
+        <item name="android:fontFamily">@font/nunito_extrabold</item>
+        <item name="fontFamily">@font/nunito_extrabold</item>
+    </style>
+
+    <style name="TextAppearance.PaddyNet.TitleLarge" parent="TextAppearance.Material3.TitleLarge">
+        <item name="android:fontFamily">@font/nunito_extrabold</item>
+        <item name="fontFamily">@font/nunito_extrabold</item>
+    </style>
+
+    <style name="TextAppearance.PaddyNet.TitleMedium" parent="TextAppearance.Material3.TitleMedium">
+        <item name="android:fontFamily">@font/nunito_bold</item>
+        <item name="fontFamily">@font/nunito_bold</item>
+    </style>
+
+    <style name="TextAppearance.PaddyNet.TitleSmall" parent="TextAppearance.Material3.TitleSmall">
+        <item name="android:fontFamily">@font/nunito_bold</item>
+        <item name="fontFamily">@font/nunito_bold</item>
+    </style>
+
+    <style name="TextAppearance.PaddyNet.BodyLarge" parent="TextAppearance.Material3.BodyLarge">
+        <item name="android:windowSplashScreenBackground" tools:targetApi="31">@color/pn_splash_bg</item>
+        <item name="android:windowSplashScreenAnimatedIcon" tools:targetApi="31">@drawable/ic_launcher_foreground</item>
+        <item name="android:windowAnimationStyle">@style/PaddyNet.ActivityAnimation</item>
+        <item name="android:fontFamily">@font/nunito</item>
+        <item name="fontFamily">@font/nunito</item>
+    </style>
+
+    <style name="TextAppearance.PaddyNet.BodyMedium" parent="TextAppearance.Material3.BodyMedium">
+        <item name="android:windowSplashScreenBackground" tools:targetApi="31">@color/pn_splash_bg</item>
+        <item name="android:windowSplashScreenAnimatedIcon" tools:targetApi="31">@drawable/ic_launcher_foreground</item>
+        <item name="android:windowAnimationStyle">@style/PaddyNet.ActivityAnimation</item>
+        <item name="android:fontFamily">@font/nunito</item>
+        <item name="fontFamily">@font/nunito</item>
+    </style>
+
+    <style name="TextAppearance.PaddyNet.BodySmall" parent="TextAppearance.Material3.BodySmall">
+        <item name="android:windowSplashScreenBackground" tools:targetApi="31">@color/pn_splash_bg</item>
+        <item name="android:windowSplashScreenAnimatedIcon" tools:targetApi="31">@drawable/ic_launcher_foreground</item>
+        <item name="android:windowAnimationStyle">@style/PaddyNet.ActivityAnimation</item>
+        <item name="android:fontFamily">@font/nunito</item>
+        <item name="fontFamily">@font/nunito</item>
+    </style>
+
+    <style name="TextAppearance.PaddyNet.LabelLarge" parent="TextAppearance.Material3.LabelLarge">
+        <item name="android:fontFamily">@font/nunito_bold</item>
+        <item name="fontFamily">@font/nunito_bold</item>
+    </style>
+
+    <style name="TextAppearance.PaddyNet.LabelMedium" parent="TextAppearance.Material3.LabelMedium">
+        <item name="android:fontFamily">@font/nunito_bold</item>
+        <item name="fontFamily">@font/nunito_bold</item>
+    </style>
+
+    <style name="TextAppearance.PaddyNet.LabelSmall" parent="TextAppearance.Material3.LabelSmall">
+        <item name="android:fontFamily">@font/nunito_bold</item>
+        <item name="fontFamily">@font/nunito_bold</item>
+    </style>
+
+    <style name="ShapeAppearance.PaddyNet.Thumb" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">12dp</item>
+    </style>
+
+    <style name="ShapeAppearance.PaddyNet.Photo" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">22dp</item>
+    </style>
+
+    <!-- Gentle slide and fade between screens (tabs still switch instantly) -->
+    <style name="PaddyNet.ActivityAnimation" parent="@android:style/Animation.Activity">
+        <item name="android:activityOpenEnterAnimation">@anim/pn_open_enter</item>
+        <item name="android:activityOpenExitAnimation">@anim/pn_open_exit</item>
+        <item name="android:activityCloseEnterAnimation">@anim/pn_close_enter</item>
+        <item name="android:activityCloseExitAnimation">@anim/pn_close_exit</item>
+    </style>
+
+    <!-- Profile settings groups -->
+    <style name="PaddyNet.SectionHeader" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginBottom">8dp</item>
+        <item name="android:paddingStart">4dp</item>
+        <item name="android:fontFamily">@font/nunito_extrabold</item>
+        <item name="android:letterSpacing">0.08</item>
+        <item name="android:textAllCaps">true</item>
+        <item name="android:textColor">@color/pn_primary</item>
+        <item name="android:textSize">12sp</item>
+    </style>
+
+    <style name="PaddyNet.SectionCard" parent="Widget.Material3.CardView.Filled">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="cardBackgroundColor">@color/pn_card</item>
+        <item name="cardCornerRadius">20dp</item>
+    </style>
+</resources>

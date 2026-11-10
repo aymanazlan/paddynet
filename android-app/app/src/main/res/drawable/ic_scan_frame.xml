@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="240dp"
+    android:height="240dp"
+    android:viewportWidth="100"
+    android:viewportHeight="100">
+    <!-- Camera frame corners, same shape as the logo -->
+    <path
+        android:pathData="M6,24 V12 A6,6 0 0,1 12,6 H24 M76,6 H88 A6,6 0 0,1 94,12 V24 M94,76 V88 A6,6 0 0,1 88,94 H76 M24,94 H12 A6,6 0 0,1 6,88 V76"
+        android:strokeWidth="2.6"
+        android:strokeColor="#FBF6E9"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+</vector>

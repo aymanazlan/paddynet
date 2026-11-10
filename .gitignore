@@ -1,0 +1,28 @@
+# Android / Gradle
+.gradle/
+build/
+*/build/
+local.properties
+.idea/
+*.iml
+.kotlin/
+captures/
+.externalNativeBuild/
+.cxx/
+*.apk
+*.aab
+*.jks
+*.keystore
+
+# Python / notebooks
+__pycache__/
+.ipynb_checkpoints/
+
+# Datasets and large training outputs (not stored in git)
+dataset/
+*.pth
+*.pt
+
+# OS
+.DS_Store
+Thumbs.db

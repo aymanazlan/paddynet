@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Darkens the video on the text side so the title and button stay readable -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <gradient
+        android:angle="0"
+        android:centerColor="#99102A12"
+        android:endColor="#40102A12"
+        android:startColor="#E6102A12" />
+</shape>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Only the cache folder used for shared result pictures is reachable by other apps -->
+<paths>
+    <cache-path
+        name="shared"
+        path="shared/" />
+</paths>

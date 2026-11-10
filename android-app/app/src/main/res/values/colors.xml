@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+    <color name="scrim">#99000000</color>
+    <color name="warning">#FFB23A26</color>
+    <!-- Launcher icon uses fixed day colours in both modes -->
+    <color name="pn_icon_bg">#2F6B2F</color>
+    <color name="pn_icon_mark">#FBF6E9</color>
+    <color name="pn_icon_grain">#D9A520</color>
+    <!-- Theme colours: Warm Sawah (day). Night Tech overrides live in values-night/colors.xml -->
+    <color name="pn_primary">#2F6B2F</color>
+    <color name="pn_on_primary">#FFFFFF</color>
+    <color name="pn_primary_container">#D6E8C4</color>
+    <color name="pn_on_primary_container">#12330F</color>
+    <color name="pn_secondary">#D9A520</color>
+    <color name="pn_on_secondary">#2A2118</color>
+    <color name="pn_secondary_container">#F3E3B5</color>
+    <color name="pn_on_secondary_container">#3A2A08</color>
+    <color name="pn_tertiary">#7A4E2D</color>
+    <color name="pn_on_tertiary">#FFFFFF</color>
+    <color name="pn_tertiary_container">#F0DCCB</color>
+    <color name="pn_on_tertiary_container">#2E1A0B</color>
+    <color name="pn_background">#FBF6E9</color>
+    <color name="pn_on_background">#2A2118</color>
+    <color name="pn_surface">#FBF6E9</color>
+    <color name="pn_on_surface">#2A2118</color>
+    <color name="pn_on_surface_variant">#5E5244</color>
+    <color name="pn_surface_lowest">#FFFFFF</color>
+    <color name="pn_surface_low">#F7F0DE</color>
+    <color name="pn_surface_container">#F3EAD4</color>
+    <color name="pn_surface_high">#EFE4CA</color>
+    <color name="pn_surface_highest">#EADFC2</color>
+    <color name="pn_outline">#B5A68C</color>
+    <color name="pn_outline_variant">#DDD1B8</color>
+    <color name="pn_logo_mark">#2F6B2F</color>
+    <color name="pn_logo_grain">#D9A520</color>
+    <color name="pn_wordmark_text">#2A2118</color>
+    <color name="pn_wordmark_accent">#B8860B</color>
+    <color name="pn_alert_bg">#F6E1B8</color>
+    <color name="pn_alert_text">#4A2E12</color>
+    <color name="disease_blb">#2F5DA8</color>
+    <color name="disease_blast">#B23A26</color>
+    <color name="disease_brown_spot">#7A4E2D</color>
+    <color name="disease_normal">#2F6B2F</color>
+    <!-- Layer 2 -->
+    <color name="pn_nav_bg">#FFFFFF</color>
+    <color name="pn_nav_pill">#DDEBCF</color>
+    <color name="pn_hero_bg">#2F6B2F</color>
+    <color name="pn_hero_text">#FBF6E9</color>
+    <color name="pn_hero_button">#D9A520</color>
+    <color name="pn_hero_button_text">#2A2118</color>
+    <color name="pn_card">#F3EAD4</color>
+    <color name="pn_splash_bg">#2F6B2F</color>
+    <color name="disease_blb_tint">#E3EAF6</color>
+    <color name="disease_blast_tint">#F6E2DD</color>
+    <color name="disease_brown_spot_tint">#F0E4D8</color>
+    <color name="disease_normal_tint">#E2EEDA</color>
+    <color name="risk_medium_text">#7A5A00</color>
+    <color name="risk_medium_bg">#F3E3B5</color>
+</resources>
