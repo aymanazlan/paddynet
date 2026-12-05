@@ -591,7 +591,7 @@ body.isday .bar{color:rgba(42,33,24,.55)} body.isday .bar .bl i{background:var(-
 </section>
 
 <!-- 4 OBJECTIVES -->
-<section class="slide day" data-notes="My aim is to build PaddyNet, an Android app that detects rice leaf disease from one photo, in real time and fully offline. Objective one: find the best MobileNetV4 setup and preprocessing. Objective two: build a fast, small, offline app. Objective three: evaluate the app and compare it with existing solutions.">
+<section class="slide day" data-notes="My aim is to build PaddyNet, an Android app that detects rice leaf disease from one photo, in real time and fully offline. Objective one: find the best MobileNetV4 setup, and the best way to prepare the photos. Objective two: build a fast, small, offline app. Objective three: test the app and compare it with other solutions.">
   <div class="brand"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none">
   <path d="M18,34 V22 A4,4 0 0,1 22,18 H34 M66,18 H78 A4,4 0 0,1 82,22 V34 M82,66 V78 A4,4 0 0,1 78,82 H66 M34,82 H22 A4,4 0 0,1 18,78 V66" stroke="#2F6B2F" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
   <path d="M48,80 C48,64 50,46 58,30" stroke="#2F6B2F" stroke-width="5" stroke-linecap="round"/>
@@ -621,7 +621,7 @@ body.isday .bar{color:rgba(42,33,24,.55)} body.isday .bar .bl i{background:var(-
 </section>
 
 <!-- 5 SCOPE -->
-<section class="slide day" data-notes="The scope is the boundary of the project. PaddyNet recognises four classes: three diseases and healthy leaves. It is for paddy farmers and extension officers, on an Android phone, fully offline. Real-time here means a result in under 0.1 seconds from one photo, not live video. Other diseases, pests, drones and cloud prediction are not included.">
+<section class="slide day" data-notes="The scope shows what my project covers, and what it does not. PaddyNet recognises four classes: three diseases and healthy leaves. It is for paddy farmers and extension officers, on an Android phone, fully offline. Real-time here means a result in under 0.1 seconds from one photo, not live video. Other diseases, pests, drones and cloud prediction are not included.">
   <div class="brand"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none">
   <path d="M18,34 V22 A4,4 0 0,1 22,18 H34 M66,18 H78 A4,4 0 0,1 82,22 V34 M82,66 V78 A4,4 0 0,1 78,82 H66 M34,82 H22 A4,4 0 0,1 18,78 V66" stroke="#2F6B2F" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
   <path d="M48,80 C48,64 50,46 58,30" stroke="#2F6B2F" stroke-width="5" stroke-linecap="round"/>
@@ -690,7 +690,7 @@ body.isday .bar{color:rgba(42,33,24,.55)} body.isday .bar .bl i{background:var(-
 </section>
 
 <!-- 7 LITERATURE -->
-<section class="slide day" data-notes="These four studies are closest to mine, and each solves only part of the problem. Nayak needs a server to update the model, Paneru has no app, Hartono used only 110 photos, and Cui only covers mountain rice. None of the four has a phone app, full offline use and MobileNetV4 together. PaddyNet has all three.">
+<section class="slide day" data-notes="These four studies are the closest to my project. Each one solves only part of the problem. Nayak needs a server to update the model, Paneru has no app, Hartono used only 110 photos, and Cui only covers mountain rice. None of the four has a phone app, full offline use and MobileNetV4 together. PaddyNet has all three.">
   <div class="brand"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none">
   <path d="M18,34 V22 A4,4 0 0,1 22,18 H34 M66,18 H78 A4,4 0 0,1 82,22 V34 M82,66 V78 A4,4 0 0,1 78,82 H66 M34,82 H22 A4,4 0 0,1 18,78 V66" stroke="#2F6B2F" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
   <path d="M48,80 C48,64 50,46 58,30" stroke="#2F6B2F" stroke-width="5" stroke-linecap="round"/>
@@ -889,7 +889,7 @@ body.isday .bar{color:rgba(42,33,24,.55)} body.isday .bar .bl i{background:var(-
 </section>
 
 <!-- 12 MEANING -->
-<section class="slide day" data-notes="In simple words: on photos like the ones it learned from, PaddyNet is very good, 96 percent. On photos from a new place, with different light and camera, it gets 51 percent. This is called domain shift. More varied data already helped, from 20 to 51 percent, so Malaysian field photos are the next step. RO1 and RO2 are achieved. RO3 is achieved, with this limit. When the app is not sure, below 70 percent confidence, it asks the user to retake the photo.">
+<section class="slide day" data-notes="In simple words: on photos like the ones it learned from, PaddyNet is very good, 96 percent. On photos from a new place, with different light and camera, it gets 51 percent. This problem is called domain shift: the new photos look different from the training photos. More varied data already helped, from 20 to 51 percent, so Malaysian field photos are the next step. RO1 and RO2 are achieved. RO3 is achieved, with this limit. When the app is not sure, below 70 percent confidence, it asks the user to retake the photo.">
   <div class="brand"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none">
   <path d="M18,34 V22 A4,4 0 0,1 22,18 H34 M66,18 H78 A4,4 0 0,1 82,22 V34 M82,66 V78 A4,4 0 0,1 78,82 H66 M34,82 H22 A4,4 0 0,1 18,78 V66" stroke="#2F6B2F" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
   <path d="M48,80 C48,64 50,46 58,30" stroke="#2F6B2F" stroke-width="5" stroke-linecap="round"/>
