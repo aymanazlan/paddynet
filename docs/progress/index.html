@@ -243,13 +243,13 @@ h2 .o{color:var(--gold)} .night h2 .o{color:var(--ngold);-webkit-text-fill-color
 
 /* ===== 11 results ===== */
 .res{display:grid;grid-template-columns:repeat(3,1fr);gap:calc(1.8*var(--u))}
-.ring{position:relative;width:calc(12.5*var(--u));height:calc(12.5*var(--u));margin:0 auto}
+.ring{position:relative;width:calc(11.5*var(--u));height:calc(11.5*var(--u));margin:0 auto}
 .ring svg{width:100%;height:100%;transform:rotate(-90deg)}
 .ring circle{fill:none;stroke-width:9}
 .ring .bgc{stroke:rgba(255,255,255,.08)}
 .ring .fg{stroke-linecap:round;stroke-dasharray:283;stroke-dashoffset:283;transition:stroke-dashoffset 1.8s var(--ease) .6s}
 .ring .val{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
-.ring .val b{font-size:calc(2.5*var(--u));font-weight:800;line-height:1}
+.ring .val b{font-size:calc(2.1*var(--u));font-weight:800;line-height:1}
 .ring .val small{display:block;font-size:calc(.95*var(--u));color:var(--nmuted);margin-top:calc(.3*var(--u))}
 .res .card{text-align:center;display:flex;flex-direction:column;gap:calc(1*var(--u))}
 .res h3{font-size:calc(1.55*var(--u));margin:0}
@@ -826,7 +826,7 @@ body.isday .bar{color:rgba(42,33,24,.55)} body.isday .bar .bl i{background:var(-
 </section>
 
 <!-- 11 RESULTS -->
-<section class="slide night rows" data-notes="Now, the results. 95.82 percent: about 96 out of every 100 test images correct, on images the model never saw in training. 36.5 milliseconds: that is one scan. And 50.5 percent on outside images. That one is lower, and I will be honest about it. But look at the bar below: my first version got only 20 percent. More data more than doubled it.">
+<section class="slide night rows" data-notes="Now, the results. 95.82 percent: 962 of 1,004 test images correct, on images the model never saw in training. 36.5 milliseconds: that is one scan. And 50.5 percent on outside images. That one is lower, and I will be honest about it. But look at the bar below: my first version got only 20 percent. More data more than doubled it.">
   <div class="brand"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none">
   <path d="M18,34 V22 A4,4 0 0,1 22,18 H34 M66,18 H78 A4,4 0 0,1 82,22 V34 M82,66 V78 A4,4 0 0,1 78,82 H66 M34,82 H22 A4,4 0 0,1 18,78 V66" stroke="#9BE15D" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
   <path d="M48,80 C48,64 50,46 58,30" stroke="#9BE15D" stroke-width="5" stroke-linecap="round"/>
@@ -840,14 +840,14 @@ body.isday .bar{color:rgba(42,33,24,.55)} body.isday .bar .bl i{background:var(-
 </svg>
 <span><span class="bp">Paddy</span><span class="bn">Net</span></span></div>
   <span class="eyebrow a" style="--d:0">Main results</span>
-  <h2 class="a" style="--d:1">Accurate, fast and small, but <span class="o">new photos</span> are harder</h2>
+  <h2 class="a" style="--d:1">Accurate, fast and small, but <span class="o">outside images</span> are harder</h2>
   <div class="res">
     <div class="card pop" style="--d:2"><div class="ring"><svg viewBox="0 0 100 100"><circle class="bgc" cx="50" cy="50" r="45"/><circle class="fg" cx="50" cy="50" r="45" stroke="#9BE15D" data-p="95.82"/></svg><div class="val"><div><b data-count="95.82" data-dec="2" data-suffix="%">0</b><small>test accuracy</small></div></div></div>
-      <h3>96 of 100 test photos correct</h3><p>1,004 test photos it never saw in training</p></div>
+      <h3>962 of 1,004 test images correct</h3><p>PaddyDoctor test images it never saw in training</p></div>
     <div class="card pop" style="--d:3"><div class="ring"><svg viewBox="0 0 100 100"><circle class="bgc" cx="50" cy="50" r="45"/><circle class="fg" cx="50" cy="50" r="45" stroke="#3FD6E0" data-p="88"/></svg><div class="val"><div><b data-count="36.5" data-dec="1" data-suffix=" ms">0</b><small>per scan on phone</small></div></div></div>
       <h3>Answer in 0.04 seconds</h3><p>Model is only 10.1 MB and works in airplane mode</p></div>
     <div class="card pop" style="--d:4"><div class="ring"><svg viewBox="0 0 100 100"><circle class="bgc" cx="50" cy="50" r="45"/><circle class="fg" cx="50" cy="50" r="45" stroke="#E5B84B" data-p="50.5"/></svg><div class="val"><div><b data-count="50.5" data-dec="1" data-suffix="%">0</b><small>outside images</small></div></div></div>
-      <h3>About 1 in 2 new photos correct</h3><p>200 photos from other sources</p></div>
+      <h3>About 1 in 2 outside images correct</h3><p>200 images from other sources</p></div>
   </div>
   <div class="compare a" style="--d:5">
     <span class="lbl">First version (v1)</span><div class="hbar"><i style="--w:20%;background:#A9C7C0">20.0%</i></div>
