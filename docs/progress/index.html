@@ -458,6 +458,13 @@ body.isday .bar{color:rgba(42,33,24,.55)} body.isday .bar .bl i{background:var(-
 .rt-cmp{font-size:calc(1.35*var(--u));color:var(--nmuted)} .rt-cmp b{color:var(--lime);font-size:calc(1.6*var(--u))}
 @media (max-width:820px){.rt{grid-template-columns:minmax(0,1fr);flex:none} .rt-n b{font-size:72px} .rt-row{grid-template-columns:96px 1fr} .rt-axis{margin-left:108px} .rt-ov{left:108px} .rt-tr em{font-size:13px}}
 
+
+/* references */
+.refs{list-style:none;margin:0;padding:0;columns:2;column-gap:calc(3*var(--u));font-size:calc(1.02*var(--u));line-height:1.45;color:var(--ink);flex:1;min-height:0}
+.refs li{break-inside:avoid;padding-left:calc(2*var(--u));text-indent:calc(-2*var(--u));margin-bottom:calc(.9*var(--u))}
+.refs .rl{color:var(--green);word-break:break-all}
+@media (max-width:820px){.refs{columns:1;font-size:12px;flex:none}}
+
 /* phones and narrow windows: each slide becomes a scrolling column */
 @media (max-width:820px){
   :root{--u:10.5px}
@@ -1007,6 +1014,26 @@ body.isday .bar{color:rgba(42,33,24,.55)} body.isday .bar .bl i{background:var(-
       <p class="src" style="text-align:center;margin-top:calc(1.4*var(--u))">Illustration of the scan screen</p>
     </div>
   </div>
+  <div class="hz"></div>
+</section>
+
+<!-- 16 REFERENCES -->
+<section class="slide day" data-notes="Backup slide, do not present. Use it only if asked which paper a citation refers to.">
+  <div class="brand"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none">
+  <path d="M18,34 V22 A4,4 0 0,1 22,18 H34 M66,18 H78 A4,4 0 0,1 82,22 V34 M82,66 V78 A4,4 0 0,1 78,82 H66 M34,82 H22 A4,4 0 0,1 18,78 V66" stroke="#2F6B2F" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M48,80 C48,64 50,46 58,30" stroke="#2F6B2F" stroke-width="5" stroke-linecap="round"/>
+  <g fill="#D9A520">
+    <ellipse cx="60" cy="25" rx="5" ry="8.5" transform="rotate(25 60 25)"/>
+    <ellipse cx="45" cy="40" rx="5" ry="8.5" transform="rotate(-35 45 40)"/>
+    <ellipse cx="60" cy="45" rx="5" ry="8.5" transform="rotate(40 60 45)"/>
+    <ellipse cx="42" cy="55" rx="5" ry="8.5" transform="rotate(-35 42 55)"/>
+    <ellipse cx="56" cy="60" rx="5" ry="8.5" transform="rotate(40 56 60)"/>
+  </g>
+</svg>
+<span><span class="bp">Paddy</span><span class="bn">Net</span></span></div>
+  <span class="eyebrow a" style="--d:0">References</span>
+  <h2 class="a" style="--d:1;font-size:calc(2.6*var(--u))">Sources cited in this presentation</h2>
+  <ol class="refs a" style="--d:2"><li>Cui, J., Yang, Y., Chen, Z., Hao, S., &amp; Tan, F. (2026). LMRNet: A lightweight convolutional neural network for real-time mountain rice leaf disease recognition on edge devices. Frontiers in Plant Science, 17, 1789523. <span class="rl">https://doi.org/10.3389/fpls.2026.1789523</span></li><li>Dorairaj, D., &amp; Govender, N. T. (2023). Rice and paddy industry in Malaysia: Governance and policies, research trends, technology adoption and resilience. Frontiers in Sustainable Food Systems, 7, 1093605. <span class="rl">https://doi.org/10.3389/fsufs.2023.1093605</span></li><li>Dutta, M., Sujan, M. R. I., Mojumdar, M. U., Chakraborty, N. R., Al Marouf, A., Rokne, J. G., &amp; Alhajj, R. (2024). Rice leaf disease classification—A comparative approach using convolutional neural network (CNN), cascading autoencoder with attention residual U-Net (CAAR-U-Net), and MobileNet-V2 architectures. Technologies, 12(11), 214. <span class="rl">https://doi.org/10.3390/technologies12110214</span></li><li>Hartono, R., Yoeseph, N. M., Purnomo, F. A., Bawono, S. A. T., &amp; Purnomo, A. (2025). A lightweight convolutional neural network for rice leaf disease detection integrated in an Android application. Bulletin of Electrical Engineering and Informatics, 14(4). <span class="rl">https://doi.org/10.11591/eei.v14i4.9260</span></li><li>Liu, X., Wu, Q., Sun, C., Qi, C., Zhang, G., Lei, T., &amp; Liang, W. (2026). Rice disease identification method based on improved MobileViT model and system development. Smart Agriculture, 8(1), 28–39. <span class="rl">https://doi.org/10.12133/j.smartag.SA202507043</span></li><li>Mohanty, S. P., Hughes, D. P., &amp; Salathé, M. (2016). Using deep learning for image-based plant disease detection. Frontiers in Plant Science, 7, 1419. <span class="rl">https://doi.org/10.3389/fpls.2016.01419</span></li><li>Nayak, A., Chakraborty, S., &amp; Swain, D. K. (2023). Application of smartphone-image processing and transfer learning for rice disease and nutrient deficiency detection. Smart Agricultural Technology, 4, 100195. <span class="rl">https://doi.org/10.1016/j.atech.2023.100195</span></li><li>Paneru, B., Paneru, B., &amp; Shah, K. B. (2024). Analysis of convolutional neural network-based image classifications: A multi-featured application for rice leaf disease prediction and recommendations for farmers (arXiv:2410.01827). arXiv. <span class="rl">https://doi.org/10.48550/arXiv.2410.01827</span></li><li>Ragulakollu, S., Loganathan, A., Swaminatham, M., Chellappan, G., Veeraswamy, R., &amp; Jegadeesan, R. (2025). Molecular breeding approaches for sustainable rice blast management: Recent advances and challenges. Frontiers in Plant Science, 16, 1551018. <span class="rl">https://doi.org/10.3389/fpls.2025.1551018</span></li><li>Seelwal, P., Dhiman, P., Gulzar, Y., Kaur, A., Wadhwa, S., &amp; Onn, C. W. (2024). A systematic review of deep learning applications for rice disease diagnosis: Current trends and future directions. Frontiers in Computer Science, 6, 1452961. <span class="rl">https://doi.org/10.3389/fcomp.2024.1452961</span></li><li>Yazid, S. N., Ahmad, K., Razak, M. S. F. A., Rahman, Z. A., Ramachandran, K., Mohamad, S. N. A., &amp; Ab Ghaffar, M. B. (2024). Introgression of bacterial leaf blight (BLB) resistant gene, Xa7 into MARDI elite variety, MR219 by marker assisted backcrossing (MABC) approach. Brazilian Journal of Biology, 84. <span class="rl">https://www.scielo.br/j/bjb/a/V4ZRLdJSvB93b4WMLyFfBYz</span></li></ol>
   <div class="hz"></div>
 </section>
 
