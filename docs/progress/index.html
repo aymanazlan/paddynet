@@ -13,7 +13,7 @@
   --nbg:#0A2624; --nsurf:#11403C; --lime:#9BE15D; --ngold:#E5B84B; --cyan:#3FD6E0; --ntext:#EAF6F2; --nmuted:#A9C7C0;
   --blb:#2F5DA8; --blast:#B23A26; --bs:#7A4E2D; --normal:#2F6B2F;
   --ease:cubic-bezier(.2,.8,.2,1); --swing:cubic-bezier(.65,0,.25,1);
-  --u: min(1vw, 1.7778vh);
+  --u: max(min(1vw, 1.7778vh), 8.5px);
 }
 *{box-sizing:border-box}
 html,body{height:100%;margin:0}
@@ -22,8 +22,8 @@ h1,h2,h3,p,ul{margin:0}
 img,video{display:block;max-width:100%}
 
 /* 16:9 frame that always fits the screen (projector safe) */
-.frame{position:fixed;left:50%;top:50%;width:calc(100*var(--u));height:calc(56.25*var(--u));transform:translate(-50%,-50%);perspective:2400px;overflow:hidden;border-radius:2px;background:var(--nbg)}
-.slide{position:absolute;inset:0;overflow:hidden;padding:calc(4.2*var(--u)) calc(5.6*var(--u)) calc(4.6*var(--u));
+.frame{position:fixed;inset:0;perspective:2400px;overflow:hidden;overflow:clip;background:var(--nbg)}
+.slide{position:absolute;inset:0;overflow:hidden auto;padding:max(calc(4.2*var(--u)),4vh) max(calc(5.6*var(--u)),5vw) max(calc(4.6*var(--u)),5vh);
   display:flex;flex-direction:column;gap:calc(1.8*var(--u));
   visibility:hidden;opacity:0;transform:translate3d(65%,0,-700px) rotateY(-50deg);transform-origin:0 50%;filter:brightness(.55);backface-visibility:hidden;
   transition:transform 1s var(--swing),opacity .8s var(--ease),filter 1s var(--swing),visibility 0s 1s}
@@ -61,7 +61,7 @@ h2 .o{color:var(--gold)} .night h2 .o{color:var(--ngold);-webkit-text-fill-color
 .night .src{color:var(--nmuted)}
 
 /* corner logo + footer */
-.brand{position:absolute;top:calc(3.4*var(--u));right:calc(5.6*var(--u));display:flex;align-items:center;gap:calc(.6*var(--u));z-index:3;font-weight:800;font-size:calc(1.25*var(--u))}
+.brand{position:absolute;top:max(calc(3.4*var(--u)),3.2vh);right:max(calc(5.6*var(--u)),5vw);display:flex;align-items:center;gap:calc(.6*var(--u));z-index:3;font-weight:800;font-size:calc(1.25*var(--u))}
 .brand svg{width:calc(2.6*var(--u));height:calc(2.6*var(--u))}
 .brand .bp{color:var(--green)} .brand .bn{color:var(--gold)}
 .night .brand .bp{color:var(--ntext)} .night .brand .bn{color:var(--ngold)}
@@ -325,6 +325,36 @@ h2 .o{color:var(--gold)} .night h2 .o{color:var(--ngold);-webkit-text-fill-color
 .notes.show{display:block}
 .notes b{color:#E5B84B;font-size:12px;letter-spacing:.14em;text-transform:uppercase;display:block;margin-bottom:4px}
 .help{position:fixed;left:14px;bottom:14px;font:700 11px Nunito,sans-serif;color:rgba(255,255,255,.35);z-index:20}
+
+/* phones and narrow windows: each slide becomes a scrolling column */
+@media (max-width:820px){
+  :root{--u:10.5px}
+  .frame{perspective:1200px}
+  .slide{padding:28px 18px 92px;gap:18px;justify-content:flex-start}
+  .brand{top:18px;right:18px} .brand span{display:none}
+  h2{font-size:30px;max-width:none}
+  .t-wrap,.bg-wrap,.prob,.ro,.scope,.mean,.conc,.plan,.demo,.res,.grid.g3,.grid.g2,.fw,.duo{grid-template-columns:minmax(0,1fr)}
+  .s-title{justify-content:flex-start}
+  .who{max-width:420px}
+  .leafs{height:300px;flex:none}
+  .stat .num{font-size:38px}
+  .prob,.ro,.scope,.mean,.conc,.plan,.demo,.fill,.bg-wrap,.gantt{flex:none}
+  .classes{grid-template-columns:repeat(2,1fr)} .cls{height:180px}
+  .ro .full{display:none}
+  .mx{display:block;overflow-x:auto} .mx th:nth-child(n+5),.mx td:nth-child(n+5){display:none}
+  .phases{grid-template-columns:repeat(2,1fr)} .track{display:none}
+  .groups{grid-template-columns:minmax(0,1fr)} .groups div::before{display:none}
+  .g-row{grid-template-columns:110px 1fr 74px;font-size:12px}
+  .kpis{grid-template-columns:minmax(0,1fr)}
+  .ring{width:150px;height:150px}
+  .phone{width:220px;transform:none}
+  .tl{gap:22px}
+  .help{display:none}
+  .slide>div[style*='justify-content:center']{flex:none!important;justify-content:flex-start!important}
+  .g-head .sems{display:none}
+  .g-row{grid-template-columns:110px 1fr 80px}
+  .notes{bottom:70px;font-size:15px}
+}
 @media (prefers-reduced-motion:reduce){.slide,.slide.on{transition:opacity .3s}.slide{transform:none!important}.slide.on .a,.slide.on .pop{animation:none}}
 </style>
 </head>
