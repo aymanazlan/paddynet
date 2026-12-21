@@ -238,7 +238,9 @@ class ResultActivity : AppCompatActivity() {
         findViewById<TextView>(R.id.metaText).text =
             getString(if (usedTta) R.string.meta_tta else R.string.meta_single, seconds(inferenceMs))
         findViewById<View>(R.id.allClassesTitle).visibility = View.VISIBLE
-        findViewById<View>(R.id.infoCard).visibility = View.VISIBLE
+        // A weak result must not show spraying advice for a disease it is not sure about
+        findViewById<View>(R.id.infoCard).visibility =
+            if (Advice.of(top, probs[top]) == Advice.NOT_SURE) View.GONE else View.VISIBLE
         findViewById<View>(R.id.learnMoreButton).visibility = View.VISIBLE
         findViewById<TextView>(R.id.infoText).text = DiseaseInfo.info(this, top)
         showTreatment(top)
