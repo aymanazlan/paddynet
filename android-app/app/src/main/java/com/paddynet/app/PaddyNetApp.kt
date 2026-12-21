@@ -9,7 +9,7 @@ import java.io.File
 class PaddyNetApp : Application() {
     override fun onCreate() {
         super.onCreate()
-        // Development aid: keep the last crash so Home can show it on the next launch
+        // Development aid: keep the last crash in the app's private files (never shown on screen)
         val previous = Thread.getDefaultUncaughtExceptionHandler()
         Thread.setDefaultUncaughtExceptionHandler { thread, error ->
             runCatching { File(filesDir, CRASH_FILE).writeText(Log.getStackTraceString(error)) }

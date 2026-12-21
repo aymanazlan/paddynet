@@ -72,18 +72,16 @@
     <string name="nav_outbreak">Outbreak map</string>
     <string name="nav_profile">Profile</string>
     <string name="view_map">View map</string>
-    <string name="outbreak_alert_fmt">Possible %1$s outbreak: %2$d scans within %3$d m in the last %4$d days. Based on your scans only.</string>
 
     <!-- Profile -->
     <string name="profile_title">Profile</string>
     <string name="profile_name">Your name</string>
-    <string name="profile_location">Farm or area</string>
+    <string name="profile_location">Farm or village name</string>
     <string name="profile_language">Language</string>
     <string name="lang_en">English</string>
     <string name="lang_ms">Bahasa Melayu</string>
     <string name="profile_tta_default">Use TTA for scans</string>
-    <string name="profile_save_location">Save location with scans</string>
-    <string name="profile_save_location_hint">Used for the Outbreak map. Sent online only if you share scan results.</string>
+    <string name="profile_save_location">Location with scans</string>
     <string name="profile_save">Save profile</string>
     <string name="profile_saved">Profile saved</string>
     <string name="profile_about">About</string>
@@ -117,8 +115,8 @@
     <string name="outbreak_title">Outbreak map</string>
     <string name="outbreak_summary_fmt">%1$d tagged scans, %2$d diseased</string>
     <string name="outbreak_none">No alert. An alert appears when 3 or more scans of the same disease are within 1 km in 14 days.</string>
-    <string name="outbreak_empty">No tagged scans yet. Turn on \"Save location with scans\" in Profile, then scan some leaves outdoors.</string>
-    <string name="outbreak_disclaimer">Based only on scans made with this app on this phone. This is not official outbreak data.</string>
+    <string name="outbreak_empty">No scans with a place yet. In Profile, choose \"Area only\" or \"Precise\" under Location with scans, then scan some leaves outdoors.</string>
+    <string name="outbreak_disclaimer">Based only on scans made with this app on this phone. This is not official outbreak data. Faded dots are older than 14 days and no longer count.</string>
 
     <!-- Layer 2 -->
     <string name="nav_home">Home</string>
@@ -179,15 +177,16 @@
     <string name="onboarding_body_3">The AI runs on your phone, so it works without internet. Your photos never leave this phone. Sharing results online is optional.</string>
     <string name="share_title">Online sharing</string>
     <string name="share_switch">Share my scan results</string>
-    <string name="share_hint">Helps track disease outbreaks across areas. Sends the disease, confidence, your area and (if location is on) a rough location. Never your photos or your name.</string>
+    <string name="share_hint">Helps track disease outbreaks across areas. Sends the disease, confidence, your area and, depending on your location choice, your district or a rough location. Never your photos or your name.</string>
     <string name="share_not_setup">Online sharing is not set up in this version of the app.</string>
     <string name="share_dialog_title">Share scan results?</string>
     <string name="share_dialog_body">PaddyNet will send each new result to the PaddyNet database when you have internet:
 
 • disease and confidence
 • date and time
-• your farm or area (from Profile)
-• rough location, only if \"Save location with scans\" is on
+• your farm\'s state, district, granary area and name (from Profile)
+• your district, if Location with scans is \"Area only\" or \"Precise\"
+• a rough location (about 100 m), only if it is \"Precise\"
 
 Your photos and name are never sent. Scanning still works offline. You can turn this off at any time.</string>
     <string name="share_dialog_new">Share new scans</string>
@@ -335,4 +334,29 @@ Your photos and name are never sent. Scanning still works offline. You can turn 
         <item>Spray fungicide only if the spots spread quickly.</item>
         <item>Use treated seed next season.</item>
     </string-array>
+    <string name="location_off">Off</string>
+    <string name="location_area">Area only</string>
+    <string name="location_precise">Precise</string>
+    <string name="location_hint_off">Scans are not tagged with a place, so the Outbreak map stays empty.</string>
+    <string name="location_hint_area">Saves only your district, e.g. Kuala Muda, Kedah. Scans are not shown as dots on the map, but outbreak alerts still work by district.</string>
+    <string name="location_hint_precise">Saves the exact spot of each scan for the Outbreak map. If you share results online, it is rounded to about 100 m.</string>
+    <string name="location_approximate_only">Android gave only approximate location, so PaddyNet will save your district only.</string>
+    <string name="outbreak_body_district_fmt">%1$d scans in %2$s in %3$d days. Based on your scans only.</string>
+    <string name="outbreak_until_fmt">Shown until %1$s unless there are new scans.</string>
+    <string name="outbreak_alert_header">Possible outbreak (last %1$d days, your scans only):</string>
+    <string name="outbreak_line_circle">• %1$s: %2$d scans within %3$d m (circle on the map), until %4$s</string>
+    <string name="outbreak_line_district">• %1$s: %2$d scans in %3$s, until %4$s</string>
+    <string name="outbreak_area_only_fmt">%1$d scans saved by area only (not shown on the map)</string>
+    <string name="farm_title">Where is your farm?</string>
+    <string name="farm_hint">Pick from the lists, so the PaddyNet team can see where diseases are found if you share your results.</string>
+    <string name="farm_state">State</string>
+    <string name="farm_district">District</string>
+    <string name="farm_granary">Granary area (jelapang padi)</string>
+    <string name="farm_no_granary">Not in a granary area</string>
+    <string name="farm_name_helper">Optional, e.g. Kampung Tok Pasai</string>
+    <string name="outbreak_my_location">Show my location</string>
+    <string name="outbreak_locating">Finding your location…</string>
+    <string name="outbreak_location_failed">Could not find your location. Turn on location and try again outdoors.</string>
+    <string name="outbreak_need_location">Allow location to see where you are on the map. It is shown on this phone only.</string>
+    <string name="outbreak_you_are_here">You are here</string>
 </resources>

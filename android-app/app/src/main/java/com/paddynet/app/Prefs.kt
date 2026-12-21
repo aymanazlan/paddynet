@@ -9,9 +9,18 @@ import java.util.UUID
 object Prefs {
     private const val FILE = "paddynet_prefs"
     private const val KEY_NAME = "name"
-    private const val KEY_AREA = "area"
+    private const val KEY_AREA = "area" // farm or village name, typed by the farmer (optional)
+    private const val KEY_FARM_STATE = "farm_state"
+    private const val KEY_FARM_DISTRICT = "farm_district"
+    private const val KEY_FARM_GRANARY = "farm_granary"
     private const val KEY_TTA = "tta"
-    private const val KEY_SAVE_LOCATION = "save_location"
+    private const val KEY_SAVE_LOCATION = "save_location" // old on/off switch, read once to pick the mode
+    private const val KEY_LOCATION_MODE = "location_mode"
+
+    /** Location saved with a scan: nothing, only the district, or the exact spot. */
+    const val LOCATION_OFF = 0
+    const val LOCATION_AREA = 1
+    const val LOCATION_PRECISE = 2
     private const val KEY_THEME = "theme_mode"
     private const val KEY_ONBOARDED = "onboarded"
     private const val KEY_SETUP_HIDDEN = "setup_card_hidden"
@@ -27,8 +36,37 @@ object Prefs {
 
     fun userName(context: Context): String = sp(context).getString(KEY_NAME, "").orEmpty()
     fun area(context: Context): String = sp(context).getString(KEY_AREA, "").orEmpty()
+    /** Where the farm is, picked from Places so names match on the dashboard. Empty when not chosen. */
+    fun farmState(context: Context): String = sp(context).getString(KEY_FARM_STATE, "").orEmpty()
+    fun farmDistrict(context: Context): String = sp(context).getString(KEY_FARM_DISTRICT, "").orEmpty()
+    /** A Places.Granary code such as "MADA", or empty when the farm is not in a granary area. */
+    fun farmGranary(context: Context): String = sp(context).getString(KEY_FARM_GRANARY, "").orEmpty()
+
+    fun setFarmPlace(context: Context, state: String, district: String, granary: String) = sp(context).edit {
+        putString(KEY_FARM_STATE, state)
+        putString(KEY_FARM_DISTRICT, district)
+        putString(KEY_FARM_GRANARY, granary)
+    }
+
+    /** "Kampung Tok Pasai · Kota Setar, Kedah", or whichever parts the farmer filled in ("" if none). */
+    fun placeLabel(context: Context): String {
+        val state = farmState(context)
+        val district = farmDistrict(context).takeIf { it != state }.orEmpty()
+        val place = listOf(district, state).filter { it.isNotEmpty() }.joinToString(", ")
+        return listOf(area(context), place).filter { it.isNotEmpty() }.joinToString(" · ")
+    }
+
     fun tta(context: Context): Boolean = sp(context).getBoolean(KEY_TTA, true)
-    fun saveLocation(context: Context): Boolean = sp(context).getBoolean(KEY_SAVE_LOCATION, false)
+    fun locationMode(context: Context): Int {
+        val prefs = sp(context)
+        // Before the choice existed, "on" meant the exact spot
+        val old = if (prefs.getBoolean(KEY_SAVE_LOCATION, false)) LOCATION_PRECISE else LOCATION_OFF
+        return prefs.getInt(KEY_LOCATION_MODE, old)
+    }
+
+    fun setLocationMode(context: Context, mode: Int) = sp(context).edit { putInt(KEY_LOCATION_MODE, mode) }
+
+    fun saveLocation(context: Context): Boolean = locationMode(context) != LOCATION_OFF
 
     /** One of AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM, MODE_NIGHT_NO (light) or MODE_NIGHT_YES (dark). */
     fun themeMode(context: Context): Int =
@@ -68,8 +106,6 @@ object Prefs {
     }
 
     fun setTta(context: Context, value: Boolean) = sp(context).edit { putBoolean(KEY_TTA, value) }
-    fun setSaveLocation(context: Context, value: Boolean) =
-        sp(context).edit { putBoolean(KEY_SAVE_LOCATION, value) }
 
     /** Saves the choice and applies it at once; open screens are recreated in the new colours. */
     fun setThemeMode(context: Context, mode: Int) {

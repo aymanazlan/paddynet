@@ -150,12 +150,12 @@ class ResultActivity : AppCompatActivity() {
                 shownTime = System.currentTimeMillis()
                 show(bitmap, prediction.probabilities, prediction.topIndex, useTta, prediction.inferenceMs)
 
-                // The result is already on screen; tagging the location may take a few seconds
-                val location = if (Prefs.saveLocation(this@ResultActivity)) {
-                    LocationHelper.current(this@ResultActivity)
-                } else {
-                    null
-                }
+                // The result is already on screen; tagging the location may take a few seconds.
+                // "Area only" keeps just the district name, never the point itself.
+                val locationMode = Prefs.locationMode(this@ResultActivity)
+                val point = if (locationMode != Prefs.LOCATION_OFF) LocationHelper.current(this@ResultActivity) else null
+                val district = point?.let { LocationHelper.district(this@ResultActivity, it.first, it.second) }
+                val location = point?.takeIf { locationMode == Prefs.LOCATION_PRECISE }
                 val diagnosis = Diagnosis(
                     imagePath = path,
                     label = prediction.label,
@@ -165,6 +165,8 @@ class ResultActivity : AppCompatActivity() {
                     inferenceMs = prediction.inferenceMs,
                     latitude = location?.first,
                     longitude = location?.second,
+                    district = district?.first,
+                    state = district?.second,
                     syncState = if (Prefs.shareScans(this@ResultActivity)) Diagnosis.SYNC_PENDING else Diagnosis.SYNC_LOCAL,
                 )
                 savedId = withContext(Dispatchers.IO) {

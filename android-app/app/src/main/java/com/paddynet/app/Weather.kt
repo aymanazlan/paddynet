@@ -1,12 +1,7 @@
 package com.paddynet.app
 
 import android.content.Context
-import android.location.Address
-import android.location.Geocoder
-import android.os.Build
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.suspendCancellableCoroutine
-import kotlinx.coroutines.withTimeoutOrNull
 import kotlinx.coroutines.withContext
 import org.json.JSONArray
 import org.json.JSONObject
@@ -14,7 +9,6 @@ import java.io.File
 import java.net.HttpURLConnection
 import java.net.URL
 import java.util.Locale
-import kotlin.coroutines.resume
 
 /**
  * Weather for the farmer's field from Open-Meteo (free, no API key, CC BY 4.0).
@@ -158,32 +152,11 @@ object Weather {
     }
 
     /** Town name from the phone's geocoder (rounded point), e.g. "Arau, Perlis". Null if it cannot tell. */
-    private suspend fun placeName(context: Context, lat: Double, lon: Double): String? = runCatching {
-        if (!Geocoder.isPresent()) return null
-        val geocoder = Geocoder(context, Locale.getDefault())
-        val address: Address? = withTimeoutOrNull(5000) {
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-                suspendCancellableCoroutine { cont ->
-                    geocoder.getFromLocation(lat, lon, 1, object : Geocoder.GeocodeListener {
-                        override fun onGeocode(addresses: MutableList<Address>) {
-                            if (cont.isActive) cont.resume(addresses.firstOrNull())
-                        }
-
-                        override fun onError(errorMessage: String?) {
-                            if (cont.isActive) cont.resume(null)
-                        }
-                    })
-                }
-            } else {
-                @Suppress("DEPRECATION")
-                geocoder.getFromLocation(lat, lon, 1)?.firstOrNull()
-            }
-        }
-        address?.let { a ->
+    private suspend fun placeName(context: Context, lat: Double, lon: Double): String? =
+        LocationHelper.address(context, lat, lon)?.let { a ->
             listOfNotNull(a.locality ?: a.subLocality ?: a.subAdminArea, a.adminArea)
                 .distinct().joinToString(", ").ifEmpty { null }
         }
-    }.getOrNull()
 
     private fun JSONArray.num(i: Int): Double = if (isNull(i)) Double.NaN else optDouble(i)
     private fun Double.orZero(): Double = if (isNaN()) 0.0 else this

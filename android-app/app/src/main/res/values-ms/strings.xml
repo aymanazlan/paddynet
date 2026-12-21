@@ -72,18 +72,16 @@
     <string name="nav_outbreak">Peta wabak</string>
     <string name="nav_profile">Profil</string>
     <string name="view_map">Lihat peta</string>
-    <string name="outbreak_alert_fmt">Kemungkinan wabak %1$s: %2$d imbasan dalam jarak %3$d m dalam %4$d hari lepas. Berdasarkan imbasan anda sahaja.</string>
 
     <!-- Profile -->
     <string name="profile_title">Profil</string>
     <string name="profile_name">Nama anda</string>
-    <string name="profile_location">Ladang atau kawasan</string>
+    <string name="profile_location">Nama ladang atau kampung</string>
     <string name="profile_language">Bahasa</string>
     <string name="lang_en">English</string>
     <string name="lang_ms">Bahasa Melayu</string>
     <string name="profile_tta_default">Guna TTA untuk imbasan</string>
-    <string name="profile_save_location">Simpan lokasi bersama imbasan</string>
-    <string name="profile_save_location_hint">Digunakan untuk Peta wabak. Dihantar dalam talian hanya jika anda berkongsi keputusan imbasan.</string>
+    <string name="profile_save_location">Lokasi bersama imbasan</string>
     <string name="profile_save">Simpan profil</string>
     <string name="profile_saved">Profil disimpan</string>
     <string name="profile_about">Tentang</string>
@@ -117,8 +115,8 @@
     <string name="outbreak_title">Peta wabak</string>
     <string name="outbreak_summary_fmt">%1$d imbasan bertanda lokasi, %2$d berpenyakit</string>
     <string name="outbreak_none">Tiada amaran. Amaran muncul apabila 3 atau lebih imbasan penyakit yang sama berada dalam 1 km dalam 14 hari.</string>
-    <string name="outbreak_empty">Belum ada imbasan bertanda lokasi. Hidupkan \"Simpan lokasi bersama imbasan\" dalam Profil, kemudian imbas beberapa daun di luar.</string>
-    <string name="outbreak_disclaimer">Berdasarkan imbasan yang dibuat dengan aplikasi ini pada telefon ini sahaja. Ini bukan data wabak rasmi.</string>
+    <string name="outbreak_empty">Belum ada imbasan dengan lokasi. Dalam Profil, pilih \"Kawasan sahaja\" atau \"Tepat\" di bawah Lokasi bersama imbasan, kemudian imbas beberapa daun di luar.</string>
+    <string name="outbreak_disclaimer">Berdasarkan imbasan yang dibuat dengan aplikasi ini pada telefon ini sahaja. Ini bukan data wabak rasmi. Titik pudar berusia lebih 14 hari dan tidak dikira lagi.</string>
 
     <!-- Layer 2 -->
     <string name="nav_home">Utama</string>
@@ -179,15 +177,16 @@
     <string name="onboarding_body_3">AI berjalan dalam telefon anda, jadi ia berfungsi tanpa internet. Gambar anda tidak pernah keluar dari telefon ini. Perkongsian keputusan dalam talian adalah pilihan.</string>
     <string name="share_title">Perkongsian dalam talian</string>
     <string name="share_switch">Kongsi keputusan imbasan saya</string>
-    <string name="share_hint">Membantu memantau wabak penyakit di setiap kawasan. Menghantar penyakit, keyakinan, kawasan anda dan (jika lokasi dihidupkan) lokasi anggaran. Gambar dan nama anda tidak sekali-kali dihantar.</string>
+    <string name="share_hint">Membantu memantau wabak penyakit di setiap kawasan. Menghantar penyakit, keyakinan, kawasan anda dan, bergantung pada pilihan lokasi anda, daerah anda atau lokasi anggaran. Gambar dan nama anda tidak sekali-kali dihantar.</string>
     <string name="share_not_setup">Perkongsian dalam talian belum disediakan dalam versi aplikasi ini.</string>
     <string name="share_dialog_title">Kongsi keputusan imbasan?</string>
     <string name="share_dialog_body">PaddyNet akan menghantar setiap keputusan baharu ke pangkalan data PaddyNet apabila ada internet:
 
 • penyakit dan keyakinan
 • tarikh dan masa
-• ladang atau kawasan anda (dari Profil)
-• lokasi anggaran, hanya jika \"Simpan lokasi bersama imbasan\" dihidupkan
+• negeri, daerah, kawasan jelapang dan nama ladang anda (dari Profil)
+• daerah anda, jika Lokasi bersama imbasan ialah \"Kawasan sahaja\" atau \"Tepat\"
+• lokasi anggaran (kira-kira 100 m), hanya jika \"Tepat\"
 
 Gambar dan nama anda tidak sekali-kali dihantar. Imbasan masih berfungsi tanpa internet. Anda boleh mematikannya bila-bila masa.</string>
     <string name="share_dialog_new">Kongsi imbasan baharu</string>
@@ -335,4 +334,29 @@ Gambar dan nama anda tidak sekali-kali dihantar. Imbasan masih berfungsi tanpa i
         <item>Sembur racun kulat hanya jika bintik merebak dengan cepat.</item>
         <item>Gunakan benih yang dirawat pada musim akan datang.</item>
     </string-array>
+    <string name="location_off">Tutup</string>
+    <string name="location_area">Kawasan sahaja</string>
+    <string name="location_precise">Tepat</string>
+    <string name="location_hint_off">Imbasan tidak ditanda dengan lokasi, jadi Peta wabak kekal kosong.</string>
+    <string name="location_hint_area">Simpan daerah anda sahaja, cth. Kuala Muda, Kedah. Imbasan tidak ditunjukkan sebagai titik pada peta, tetapi amaran wabak masih berfungsi mengikut daerah.</string>
+    <string name="location_hint_precise">Simpan lokasi tepat setiap imbasan untuk Peta wabak. Jika anda berkongsi keputusan dalam talian, lokasi dibundarkan kepada kira-kira 100 m.</string>
+    <string name="location_approximate_only">Android hanya memberi lokasi anggaran, jadi PaddyNet akan menyimpan daerah anda sahaja.</string>
+    <string name="outbreak_body_district_fmt">%1$d imbasan di %2$s dalam %3$d hari. Berdasarkan imbasan anda sahaja.</string>
+    <string name="outbreak_until_fmt">Dipaparkan hingga %1$s kecuali ada imbasan baharu.</string>
+    <string name="outbreak_alert_header">Kemungkinan wabak (%1$d hari lepas, imbasan anda sahaja):</string>
+    <string name="outbreak_line_circle">• %1$s: %2$d imbasan dalam %3$d m (bulatan pada peta), hingga %4$s</string>
+    <string name="outbreak_line_district">• %1$s: %2$d imbasan di %3$s, hingga %4$s</string>
+    <string name="outbreak_area_only_fmt">%1$d imbasan disimpan mengikut kawasan sahaja (tidak ditunjukkan pada peta)</string>
+    <string name="farm_title">Di manakah ladang anda?</string>
+    <string name="farm_hint">Pilih daripada senarai, supaya pasukan PaddyNet dapat melihat di mana penyakit dikesan jika anda berkongsi keputusan.</string>
+    <string name="farm_state">Negeri</string>
+    <string name="farm_district">Daerah</string>
+    <string name="farm_granary">Kawasan jelapang padi</string>
+    <string name="farm_no_granary">Bukan dalam kawasan jelapang</string>
+    <string name="farm_name_helper">Pilihan, cth. Kampung Tok Pasai</string>
+    <string name="outbreak_my_location">Tunjuk lokasi saya</string>
+    <string name="outbreak_locating">Mencari lokasi anda…</string>
+    <string name="outbreak_location_failed">Lokasi anda tidak dapat dikesan. Hidupkan lokasi dan cuba lagi di luar.</string>
+    <string name="outbreak_need_location">Benarkan lokasi untuk melihat kedudukan anda pada peta. Ia hanya dipaparkan pada telefon ini.</string>
+    <string name="outbreak_you_are_here">Anda di sini</string>
 </resources>

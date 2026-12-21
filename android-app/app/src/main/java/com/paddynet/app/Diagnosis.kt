@@ -27,9 +27,12 @@ data class Diagnosis(
     val usedTta: Boolean,
     val inferenceMs: Long,
     val timestamp: Long = System.currentTimeMillis(),
-    /** Only set when the user turned on "Save location with scans" in Profile. */
+    /** Only set when the user chose "Precise" for location in Profile. */
     val latitude: Double? = null,
     val longitude: Double? = null,
+    /** District and state, e.g. "Kuala Muda" and "Kedah". Set for "Area only" and "Precise". */
+    val district: String? = null,
+    val state: String? = null,
     /** Online sharing state: one of the SYNC_* values below. Scans stay on the phone either way. */
     @ColumnInfo(defaultValue = "0") val syncState: Int = SYNC_LOCAL,
     /** Random id used online, so an upload that is retried never makes a duplicate. */
@@ -53,6 +56,20 @@ data class Diagnosis(
         const val FEEDBACK_WRONG = "wrong"
     }
 }
+
+// Kept outside the class so Room does not treat them as columns
+
+/** "Kuala Muda, Kedah", or null when the scan has no place. */
+val Diagnosis.areaName: String?
+    get() = listOfNotNull(district, state).distinct().joinToString(", ").ifEmpty { null }
+
+/** What the farmer chose when this scan was saved: "precise", "area" or "off". */
+val Diagnosis.locationMode: String
+    get() = when {
+        latitude != null && longitude != null -> "precise"
+        district != null -> "area"
+        else -> "off"
+    }
 
 /** How many scans are in each sync state, for the Profile screen. */
 data class SyncCount(val syncState: Int, val count: Int)
@@ -104,7 +121,7 @@ interface DiagnosisDao {
     fun observeSyncCounts(): Flow<List<SyncCount>>
 }
 
-@Database(entities = [Diagnosis::class], version = 4, exportSchema = false)
+@Database(entities = [Diagnosis::class], version = 5, exportSchema = false)
 abstract class AppDatabase : RoomDatabase() {
     abstract fun diagnosisDao(): DiagnosisDao
 
@@ -138,6 +155,14 @@ abstract class AppDatabase : RoomDatabase() {
             }
         }
 
+        /** v4 -> v5: district and state for the "Area only" location choice. */
+        private val MIGRATION_4_5 = object : Migration(4, 5) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL("ALTER TABLE diagnoses ADD COLUMN district TEXT")
+                db.execSQL("ALTER TABLE diagnoses ADD COLUMN state TEXT")
+            }
+        }
+
         @Volatile
         private var instance: AppDatabase? = null
 
@@ -145,7 +170,7 @@ abstract class AppDatabase : RoomDatabase() {
             instance ?: synchronized(this) {
                 instance ?: Room.databaseBuilder(
                     context.applicationContext, AppDatabase::class.java, "paddynet.db"
-                ).addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4).build().also { instance = it }
+                ).addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5).build().also { instance = it }
             }
     }
 }

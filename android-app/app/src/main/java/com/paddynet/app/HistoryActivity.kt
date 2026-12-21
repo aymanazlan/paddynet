@@ -245,7 +245,7 @@ class HistoryActivity : AppCompatActivity() {
                     val scans = dao.getAll().sortedBy { it.timestamp }
                     val time = SimpleDateFormat("yyyy-MM-dd HH:mm:ss", Locale.US)
                     contentResolver.openOutputStream(uri)?.bufferedWriter()?.use { out ->
-                        out.write("id,time,label,confidence,p_blb,p_blast,p_brown_spot,p_normal,tta,inference_ms,latitude,longitude\n")
+                        out.write("id,time,label,confidence,p_blb,p_blast,p_brown_spot,p_normal,tta,inference_ms,latitude,longitude,district,state\n")
                         for (d in scans) {
                             val p = d.probabilityArray()
                             out.write(
@@ -262,6 +262,8 @@ class HistoryActivity : AppCompatActivity() {
                                     d.inferenceMs.toString(),
                                     d.latitude?.toString().orEmpty(),
                                     d.longitude?.toString().orEmpty(),
+                                    csv(d.district),
+                                    csv(d.state),
                                 ).joinToString(",") + "\n"
                             )
                         }
@@ -300,5 +302,12 @@ class HistoryActivity : AppCompatActivity() {
             }
             .setNegativeButton(R.string.cancel, null)
             .show()
+    }
+
+    /** Quotes a CSV text field when needed (district names can contain commas). */
+    private fun csv(value: String?): String = when {
+        value == null -> ""
+        value.any { it == ',' || it == '"' || it == '\n' } -> "\"" + value.replace("\"", "\"\"") + "\""
+        else -> value
     }
 }

@@ -64,9 +64,14 @@ object CloudSync {
     suspend fun upload(context: Context, scans: List<Diagnosis>): Outcome = withContext(Dispatchers.IO) {
         val deviceId = Prefs.deviceId(context)
         val area = Prefs.area(context).take(80).ifBlank { null }
+        val farm = Farm(
+            Prefs.farmState(context).ifEmpty { null },
+            Prefs.farmDistrict(context).ifEmpty { null },
+            Prefs.farmGranary(context).ifEmpty { null },
+        )
         val appVersion = appVersion(context)
         val rows = JSONArray()
-        for (d in scans) rows.put(toJson(d, deviceId, area, appVersion))
+        for (d in scans) rows.put(toJson(d, deviceId, area, farm, appVersion))
         val body = JSONObject().put("scans", rows)
 
         // The database function submit_scans adds the rows and skips any it already has
@@ -104,7 +109,10 @@ object CloudSync {
         }
     }
 
-    private fun toJson(d: Diagnosis, deviceId: String, area: String?, appVersion: String) = JSONObject().apply {
+    /** The farm's place from Profile, sent with each scan. */
+    private class Farm(val state: String?, val district: String?, val granary: String?)
+
+    private fun toJson(d: Diagnosis, deviceId: String, area: String?, farm: Farm, appVersion: String) = JSONObject().apply {
         put("id", d.remoteId)
         put("device_id", deviceId)
         put("label", d.label)
@@ -115,7 +123,14 @@ object CloudSync {
         put("inference_ms", d.inferenceMs)
         put("scanned_at", isoUtc(d.timestamp))
         put("area", area ?: JSONObject.NULL)
-        // Location is only there if the user also turned on "Save location"; rounded to about 100 m
+        // Where the farm is, picked from real lists in Profile (empty means not chosen)
+        put("farm_state", farm.state ?: JSONObject.NULL)
+        put("farm_district", farm.district ?: JSONObject.NULL)
+        put("farm_granary", farm.granary ?: JSONObject.NULL)
+        // District only ("Area only" or "Precise"); the point only with "Precise", rounded to about 100 m
+        put("district", d.district ?: JSONObject.NULL)
+        put("state", d.state ?: JSONObject.NULL)
+        put("location_mode", d.locationMode)
         put("latitude", d.latitude?.let { round3(it) } ?: JSONObject.NULL)
         put("longitude", d.longitude?.let { round3(it) } ?: JSONObject.NULL)
         put("app_version", appVersion)
