@@ -3,7 +3,7 @@
 
     <!-- Camera -->
     <string name="camera_hint">Penuhkan bingkai dengan satu daun padi, dalam cahaya yang baik</string>
-    <string name="tta">TTA</string>
+    <string name="tta">Semakan tambahan</string>
     <string name="live">Langsung</string>
     <string name="capture">Tangkap</string>
     <string name="gallery">Galeri</string>
@@ -26,8 +26,8 @@
     <string name="not_leaf_title">Tiada daun padi dikesan</string>
     <string name="not_leaf_body">Gambar ini tidak kelihatan seperti daun padi. Dekatkan kamera supaya satu daun memenuhi sebahagian besar bingkai, kemudian cuba lagi.</string>
     <string name="confidence_fmt">Keyakinan: %1$.1f%%</string>
-    <string name="meta_tta">TTA: 3 paparan (asal, terbalik, kecerahan) · %1$d ms</string>
-    <string name="meta_single">Satu paparan · %1$d ms</string>
+    <string name="meta_tta">Disemak 3 cara · %1$s s</string>
+    <string name="meta_single">Disemak sekali · %1$s s</string>
     <string name="err_no_image">Tiada gambar</string>
     <string name="err_analysis_failed">Analisis gagal: %1$s</string>
     <string name="err_record_not_found">Rekod tidak ditemui</string>
@@ -62,7 +62,7 @@
     <string name="scan_leaf">Imbas daun</string>
     <string name="stat_total">Jumlah imbasan</string>
     <string name="stat_healthy">Sihat</string>
-    <string name="stat_avg_conf">Purata keyakinan</string>
+    <string name="stat_diseased_week">Berpenyakit minggu ini</string>
     <string name="breakdown_title">Pecahan penyakit</string>
     <string name="recent_title">Imbasan terkini</string>
     <string name="recent_empty">Belum ada imbasan.</string>
@@ -80,7 +80,7 @@
     <string name="profile_language">Bahasa</string>
     <string name="lang_en">English</string>
     <string name="lang_ms">Bahasa Melayu</string>
-    <string name="profile_tta_default">Guna TTA untuk imbasan</string>
+    <string name="profile_tta_default">Semakan tambahan untuk imbasan (TTA)</string>
     <string name="profile_save_location">Lokasi bersama imbasan</string>
     <string name="profile_save">Simpan profil</string>
     <string name="profile_saved">Profil disimpan</string>
@@ -130,7 +130,7 @@
     <string name="greet_with_name">%1$s, %2$s</string>
     <string name="hero_title">Periksa padi anda\ndalam beberapa saat</string>
     <string name="outbreak_title_fmt">Kemungkinan wabak %1$s</string>
-    <string name="outbreak_body_fmt">%1$d imbasan dalam %2$d m dalam %3$d hari. Berdasarkan imbasan anda sahaja.</string>
+    <string name="outbreak_body_fmt">%1$d imbasan dalam %2$d km · %3$d hari lepas</string>
     <string name="map_short">Peta</string>
     <string name="shortcut_news">Berita padi</string>
     <string name="see_all">Lihat semua</string>
@@ -214,7 +214,7 @@ Gambar dan nama anda tidak sekali-kali dihantar. Imbasan masih berfungsi tanpa i
     <string name="section_scanning">Pengimbasan</string>
     <string name="section_privacy">Privasi dan data</string>
     <string name="profile_theme">Tema</string>
-    <string name="profile_tta_hint">Memeriksa 3 versi setiap gambar untuk keputusan yang lebih stabil. Sedikit lebih perlahan.</string>
+    <string name="profile_tta_hint">Memeriksa 3 versi setiap gambar (asal, terbalik, lebih cerah) untuk keputusan yang lebih stabil. Sedikit lebih perlahan.</string>
     <string name="profile_no_name">Tetapkan nama anda di bawah</string>
     <string name="history_search_hint">Cari penyakit atau tarikh</string>
     <string name="sort">Susun</string>
@@ -237,7 +237,7 @@ Gambar dan nama anda tidak sekali-kali dihantar. Imbasan masih berfungsi tanpa i
     <string name="tips_body">• Penuhkan bingkai dengan satu daun, kira-kira sejengkal jauhnya.\n• Imbas pada waktu siang, jauh dari bayang yang gelap. Guna lampu suluh jika gelap.\n• Pegang telefon dengan stabil dan ketik daun pada skrin untuk fokus.\n• Letakkan daun rata di atas tapak tangan atau latar yang kosong.\n• Lap titisan air dan lumpur dahulu.</string>
     <string name="row_account_sub">Nama anda, ladang atau kawasan</string>
     <string name="row_appearance_sub">Tema, bahasa</string>
-    <string name="row_scanning_sub">TTA, tip untuk imbasan yang jelas</string>
+    <string name="row_scanning_sub">Semakan tambahan, tip untuk imbasan yang jelas</string>
     <string name="row_privacy_sub">Cuaca, lokasi, perkongsian dalam talian</string>
     <string name="row_about_sub">Versi, ketepatan model</string>
     <string name="setup_title">Lengkapkan profil anda</string>
@@ -344,10 +344,10 @@ Gambar dan nama anda tidak sekali-kali dihantar. Imbasan masih berfungsi tanpa i
     <string name="location_hint_area">Simpan daerah anda sahaja, cth. Kuala Muda, Kedah. Imbasan tidak ditunjukkan sebagai titik pada peta, tetapi amaran wabak masih berfungsi mengikut daerah.</string>
     <string name="location_hint_precise">Simpan lokasi tepat setiap imbasan untuk Peta wabak. Jika anda berkongsi keputusan dalam talian, lokasi dibundarkan kepada kira-kira 100 m.</string>
     <string name="location_approximate_only">Android hanya memberi lokasi anggaran, jadi PaddyNet akan menyimpan daerah anda sahaja.</string>
-    <string name="outbreak_body_district_fmt">%1$d imbasan di %2$s dalam %3$d hari. Berdasarkan imbasan anda sahaja.</string>
+    <string name="outbreak_body_district_fmt">%1$d imbasan di %2$s · %3$d hari lepas</string>
     <string name="outbreak_until_fmt">Dipaparkan hingga %1$s kecuali ada imbasan baharu.</string>
     <string name="outbreak_alert_header">Kemungkinan wabak (%1$d hari lepas, imbasan anda sahaja):</string>
-    <string name="outbreak_line_circle">• %1$s: %2$d imbasan dalam %3$d m (bulatan pada peta), hingga %4$s</string>
+    <string name="outbreak_line_circle">• %1$s: %2$d imbasan dalam %3$d km (bulatan pada peta), hingga %4$s</string>
     <string name="outbreak_line_district">• %1$s: %2$d imbasan di %3$s, hingga %4$s</string>
     <string name="outbreak_area_only_fmt">%1$d imbasan disimpan mengikut kawasan sahaja (tidak ditunjukkan pada peta)</string>
     <string name="farm_title">Di manakah ladang anda?</string>

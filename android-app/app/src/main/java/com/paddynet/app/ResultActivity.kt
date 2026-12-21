@@ -232,7 +232,7 @@ class ResultActivity : AppCompatActivity() {
         findViewById<View>(R.id.warningText).visibility =
             if (probs[top] < PaddyClassifier.LOW_CONFIDENCE) View.VISIBLE else View.GONE
         findViewById<TextView>(R.id.metaText).text =
-            if (usedTta) getString(R.string.meta_tta, inferenceMs) else getString(R.string.meta_single, inferenceMs)
+            getString(if (usedTta) R.string.meta_tta else R.string.meta_single, seconds(inferenceMs))
         findViewById<View>(R.id.allClassesTitle).visibility = View.VISIBLE
         findViewById<View>(R.id.infoCard).visibility = View.VISIBLE
         findViewById<View>(R.id.learnMoreButton).visibility = View.VISIBLE
@@ -278,6 +278,9 @@ class ResultActivity : AppCompatActivity() {
         findViewById<View>(R.id.shareRow).visibility = View.GONE
         findViewById<View>(R.id.tipsCard).visibility = View.VISIBLE
     }
+
+    /** "0.1", or two decimals for very fast scans ("0.04"), so it never shows 0.0. */
+    private fun seconds(ms: Long): String = (if (ms < 95) "%.2f" else "%.1f").format(ms / 1000.0)
 
     private fun shareResult() {
         if (shownTop < 0) return

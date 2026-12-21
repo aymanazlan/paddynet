@@ -27,12 +27,20 @@ class OutbreakAlert(
  */
 object OutbreakAnalyzer {
     const val MIN_SCANS = 3
-    const val RADIUS_M = 1000
+    const val RADIUS_KM = 1
+    const val RADIUS_M = RADIUS_KM * 1000
     const val WINDOW_DAYS = 14
+    private const val WEEK_MS = 7 * 24L * 60 * 60 * 1000
     const val WINDOW_MS = WINDOW_DAYS * 24L * 60 * 60 * 1000
 
     /** False for "Not sure, retake" results, which are too weak to count towards an outbreak. */
     fun isSure(scan: Diagnosis): Boolean = scan.confidence >= PaddyClassifier.LOW_CONFIDENCE
+
+    /** Scans with a disease the model is sure about, in the last 7 days. */
+    fun diseasedThisWeek(scans: List<Diagnosis>, now: Long = System.currentTimeMillis()): Int {
+        val normal = PaddyClassifier.LABELS[DiseaseInfo.NORMAL_INDEX]
+        return scans.count { it.timestamp >= now - WEEK_MS && it.label != normal && isSure(it) }
+    }
 
     /** The biggest alert, for the Home card. */
     fun find(scans: List<Diagnosis>, now: Long = System.currentTimeMillis()): OutbreakAlert? =
