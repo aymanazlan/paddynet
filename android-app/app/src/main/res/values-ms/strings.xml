@@ -86,7 +86,7 @@
     <string name="profile_saved">Profil disimpan</string>
     <string name="profile_about">Tentang</string>
     <!-- No format arguments here, so the % signs are safe; the version is added in code -->
-    <string name="about_text" formatted="false">MobileNetV4-Small, 4 kelas\nKetepatan ujian 94.92% (95.62% dengan TTA)\nGambar kekal dalam telefon ini. Keputusan dikongsi hanya jika anda hidupkan.</string>
+    <string name="about_text" formatted="false">MobileNetV4-Small, 4 kelas\nKetepatan ujian 95.8% pada 1,004 gambar ujian\nGambar kekal dalam telefon ini. Keputusan dikongsi hanya jika anda hidupkan.</string>
     <string name="location_permission_denied">Kebenaran lokasi tidak diberi, jadi imbasan tidak akan ditanda lokasi.</string>
 
     <!-- Library -->
