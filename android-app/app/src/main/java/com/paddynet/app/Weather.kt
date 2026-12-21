@@ -45,6 +45,7 @@ object Weather {
 
     private const val CACHE_FILE = "weather_cache.json"
     private const val FRESH_MS = 30 * 60 * 1000L
+    private const val EXPIRED_MS = 24 * 60 * 60 * 1000L
     private const val TIMEOUT_MS = 10_000
 
     fun cached(context: Context): Data? = runCatching {
@@ -53,6 +54,9 @@ object Weather {
     }.getOrNull()
 
     fun isFresh(data: Data?): Boolean = data != null && System.currentTimeMillis() - data.fetchedAt < FRESH_MS
+
+    /** Too old to say anything about disease risk now (saved more than a day ago). */
+    fun isExpired(data: Data, now: Long = System.currentTimeMillis()): Boolean = now - data.fetchedAt > EXPIRED_MS
 
     /** Gets a new forecast. Falls back to the last place used when the phone cannot get a fix. Null if offline. */
     suspend fun refresh(context: Context): Data? = withContext(Dispatchers.IO) {

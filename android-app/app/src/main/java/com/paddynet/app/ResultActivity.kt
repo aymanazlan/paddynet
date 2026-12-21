@@ -38,10 +38,10 @@ class ResultActivity : AppCompatActivity() {
     companion object {
         const val EXTRA_IMAGE_PATH = "image_path"
         const val EXTRA_USE_TTA = "use_tta"
+        /** True for a photo picked from the gallery: where it was taken is unknown, so it gets no location. */
+        const val EXTRA_FROM_GALLERY = "from_gallery"
         const val EXTRA_DIAGNOSIS_ID = "diagnosis_id"
         private const val STATE_SAVED_ID = "saved_id"
-        /** Below this the model is not sure, so the farmer is asked to retake the photo. */
-        private const val LOW_CONFIDENCE = 0.70f
         private const val TAG = "PaddyNet"
     }
 
@@ -152,7 +152,9 @@ class ResultActivity : AppCompatActivity() {
 
                 // The result is already on screen; tagging the location may take a few seconds.
                 // "Area only" keeps just the district name, never the point itself.
-                val locationMode = Prefs.locationMode(this@ResultActivity)
+                // A gallery photo may come from somewhere else, so it never gets the phone's location.
+                val locationMode = if (intent.getBooleanExtra(EXTRA_FROM_GALLERY, false)) Prefs.LOCATION_OFF
+                else Prefs.locationMode(this@ResultActivity)
                 val point = if (locationMode != Prefs.LOCATION_OFF) LocationHelper.current(this@ResultActivity) else null
                 val district = point?.let { LocationHelper.district(this@ResultActivity, it.first, it.second) }
                 val location = point?.takeIf { locationMode == Prefs.LOCATION_PRECISE }
@@ -228,7 +230,7 @@ class ResultActivity : AppCompatActivity() {
             setTextColor(color)
         }
         findViewById<View>(R.id.warningText).visibility =
-            if (probs[top] < LOW_CONFIDENCE) View.VISIBLE else View.GONE
+            if (probs[top] < PaddyClassifier.LOW_CONFIDENCE) View.VISIBLE else View.GONE
         findViewById<TextView>(R.id.metaText).text =
             if (usedTta) getString(R.string.meta_tta, inferenceMs) else getString(R.string.meta_single, inferenceMs)
         findViewById<View>(R.id.allClassesTitle).visibility = View.VISIBLE

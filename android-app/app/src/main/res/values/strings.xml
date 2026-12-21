@@ -116,7 +116,7 @@
     <string name="outbreak_summary_fmt">%1$d tagged scans, %2$d diseased</string>
     <string name="outbreak_none">No alert. An alert appears when 3 or more scans of the same disease are within 1 km in 14 days.</string>
     <string name="outbreak_empty">No scans with a place yet. In Profile, choose \"Area only\" or \"Precise\" under Location with scans, then scan some leaves outdoors.</string>
-    <string name="outbreak_disclaimer">Based only on scans made with this app on this phone. This is not official outbreak data. Faded dots are older than 14 days and no longer count.</string>
+    <string name="outbreak_disclaimer">Based only on scans made with this app on this phone. This is not official outbreak data. Faded dots do not count: they are older than 14 days or below 70% confidence.</string>
 
     <!-- Layer 2 -->
     <string name="nav_home">Home</string>
@@ -292,6 +292,9 @@ Your photos and name are never sent. Scanning still works offline. You can turn 
     <string name="risk_high">High</string>
     <string name="risk_medium">Medium</string>
     <string name="risk_low">Low</string>
+    <string name="risk_no_data">No recent data</string>
+    <string name="risk_no_data_reason">The saved weather is too old. Connect to the internet to update it.</string>
+    <string name="risk_no_data_home">Disease risk: no recent data</string>
     <string name="risk_all_low">Disease risk: low</string>
     <string name="risk_pill">%1$s risk: %2$s</string>
     <string name="weather_offline_short">No weather yet. Tap to try again.</string>

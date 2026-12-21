@@ -116,7 +116,7 @@
     <string name="outbreak_summary_fmt">%1$d imbasan bertanda lokasi, %2$d berpenyakit</string>
     <string name="outbreak_none">Tiada amaran. Amaran muncul apabila 3 atau lebih imbasan penyakit yang sama berada dalam 1 km dalam 14 hari.</string>
     <string name="outbreak_empty">Belum ada imbasan dengan lokasi. Dalam Profil, pilih \"Kawasan sahaja\" atau \"Tepat\" di bawah Lokasi bersama imbasan, kemudian imbas beberapa daun di luar.</string>
-    <string name="outbreak_disclaimer">Berdasarkan imbasan yang dibuat dengan aplikasi ini pada telefon ini sahaja. Ini bukan data wabak rasmi. Titik pudar berusia lebih 14 hari dan tidak dikira lagi.</string>
+    <string name="outbreak_disclaimer">Berdasarkan imbasan yang dibuat dengan aplikasi ini pada telefon ini sahaja. Ini bukan data wabak rasmi. Titik pudar tidak dikira: ia berusia lebih 14 hari atau keyakinannya bawah 70%.</string>
 
     <!-- Layer 2 -->
     <string name="nav_home">Utama</string>
@@ -292,6 +292,9 @@ Gambar dan nama anda tidak sekali-kali dihantar. Imbasan masih berfungsi tanpa i
     <string name="risk_high">Tinggi</string>
     <string name="risk_medium">Sederhana</string>
     <string name="risk_low">Rendah</string>
+    <string name="risk_no_data">Tiada data terkini</string>
+    <string name="risk_no_data_reason">Cuaca yang disimpan terlalu lama. Sambung ke internet untuk mengemas kini.</string>
+    <string name="risk_no_data_home">Risiko penyakit: tiada data terkini</string>
     <string name="risk_all_low">Risiko penyakit: rendah</string>
     <string name="risk_pill">Risiko %1$s: %2$s</string>
     <string name="weather_offline_short">Belum ada cuaca. Ketik untuk cuba lagi.</string>

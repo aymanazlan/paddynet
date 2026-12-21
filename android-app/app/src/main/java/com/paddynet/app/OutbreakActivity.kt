@@ -107,7 +107,7 @@ class OutbreakActivity : AppCompatActivity() {
         val tagged = scans.filter { it.latitude != null && it.longitude != null }
         val areaOnly = scans.count { it.latitude == null && it.district != null }
         val normal = PaddyClassifier.LABELS[DiseaseInfo.NORMAL_INDEX]
-        val diseased = tagged.count { it.label != normal }
+        val diseased = tagged.count { it.label != normal && OutbreakAnalyzer.isSure(it) }
         val visibleAlerts = alerts.filter { labelIndex(it.label) in shown }
 
         var summary = getString(R.string.outbreak_summary_fmt, tagged.size, diseased)
@@ -176,12 +176,12 @@ class OutbreakActivity : AppCompatActivity() {
             val point = GeoPoint(scan.latitude!!, scan.longitude!!)
             points.add(point)
             val classIndex = labelIndex(scan.label)
-            // Scans older than the alert window no longer count, so they are faded
-            val old = scan.timestamp < loadedAt - OutbreakAnalyzer.WINDOW_MS
+            // Scans that do not count (older than the alert window, or not sure) are faded
+            val faded = scan.timestamp < loadedAt - OutbreakAnalyzer.WINDOW_MS || !OutbreakAnalyzer.isSure(scan)
             map.overlays.add(
                 Marker(map).apply {
                     position = point
-                    icon = dot(DiseaseInfo.color(this@OutbreakActivity, classIndex), faded = old)
+                    icon = dot(DiseaseInfo.color(this@OutbreakActivity, classIndex), faded = faded)
                     setAnchor(Marker.ANCHOR_CENTER, Marker.ANCHOR_CENTER)
                     title = DiseaseInfo.name(this@OutbreakActivity, classIndex)
                     subDescription = "%.0f%% · %s".format(scan.confidence * 100, dateFormat.format(Date(scan.timestamp)))

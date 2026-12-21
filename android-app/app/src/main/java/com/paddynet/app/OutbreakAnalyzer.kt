@@ -22,13 +22,17 @@ class OutbreakAlert(
 /**
  * Looks for clusters in the user's own scans: at least [MIN_SCANS] scans of the same disease
  * within [RADIUS_M] metres of each other (exact locations), or in the same district ("Area only"),
- * during the last [WINDOW_DAYS] days. This is a local hint, not official outbreak data.
+ * during the last [WINDOW_DAYS] days. Scans the model is not sure about
+ * (below [PaddyClassifier.LOW_CONFIDENCE]) do not count. This is a local hint, not official outbreak data.
  */
 object OutbreakAnalyzer {
     const val MIN_SCANS = 3
     const val RADIUS_M = 1000
     const val WINDOW_DAYS = 14
     const val WINDOW_MS = WINDOW_DAYS * 24L * 60 * 60 * 1000
+
+    /** False for "Not sure, retake" results, which are too weak to count towards an outbreak. */
+    fun isSure(scan: Diagnosis): Boolean = scan.confidence >= PaddyClassifier.LOW_CONFIDENCE
 
     /** The biggest alert, for the Home card. */
     fun find(scans: List<Diagnosis>, now: Long = System.currentTimeMillis()): OutbreakAlert? =
@@ -37,7 +41,7 @@ object OutbreakAnalyzer {
     /** Every alert, biggest first: circles from exact locations, then districts not already covered by a circle. */
     fun findAll(scans: List<Diagnosis>, now: Long = System.currentTimeMillis()): List<OutbreakAlert> {
         val normal = PaddyClassifier.LABELS[DiseaseInfo.NORMAL_INDEX]
-        val recent = scans.filter { it.timestamp >= now - WINDOW_MS && it.label != normal }
+        val recent = scans.filter { it.timestamp >= now - WINDOW_MS && it.label != normal && isSure(it) }
         val alerts = ArrayList<OutbreakAlert>()
 
         for ((label, group) in recent.filter { it.latitude != null && it.longitude != null }.groupBy { it.label }) {

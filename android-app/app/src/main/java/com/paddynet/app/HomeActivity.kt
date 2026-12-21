@@ -185,8 +185,11 @@ class HomeActivity : AppCompatActivity() {
         val top = DiseaseRisk.assess(this, data).first()
         val (text, pill) = DiseaseRisk.colors(this, top.level)
         risk.visibility = View.VISIBLE
-        risk.text = if (top.level == DiseaseRisk.LOW) getString(R.string.risk_all_low)
-        else getString(R.string.risk_pill, DiseaseInfo.name(this, top.index), DiseaseRisk.levelName(this, top.level))
+        risk.text = when (top.level) {
+            DiseaseRisk.NO_DATA -> getString(R.string.risk_no_data_home)
+            DiseaseRisk.LOW -> getString(R.string.risk_all_low)
+            else -> getString(R.string.risk_pill, DiseaseInfo.name(this, top.index), DiseaseRisk.levelName(this, top.level))
+        }
         risk.setTextColor(text)
         ViewCompat.setBackgroundTintList(risk, ColorStateList.valueOf(pill))
     }

@@ -268,15 +268,16 @@ class MainActivity : AppCompatActivity() {
                     .getOrNull()
             }
             setBusy(false)
-            if (file != null) openResult(file) else showError(getString(R.string.err_open_image))
+            if (file != null) openResult(file, fromGallery = true) else showError(getString(R.string.err_open_image))
         }
     }
 
-    private fun openResult(file: File) {
+    private fun openResult(file: File, fromGallery: Boolean = false) {
         startActivity(
             Intent(this, ResultActivity::class.java)
                 .putExtra(ResultActivity.EXTRA_IMAGE_PATH, file.absolutePath)
                 .putExtra(ResultActivity.EXTRA_USE_TTA, ttaSwitch.isChecked)
+                .putExtra(ResultActivity.EXTRA_FROM_GALLERY, fromGallery)
         )
     }
 
