@@ -14,6 +14,8 @@ import kotlin.math.roundToInt
  */
 object DiseaseRisk {
 
+    /** The saved forecast is too old, so the risk is unknown (not low). */
+    const val NO_DATA = -1
     const val LOW = 0
     const val MEDIUM = 1
     const val HIGH = 2
@@ -29,6 +31,10 @@ object DiseaseRisk {
     fun assess(context: Context, data: Weather.Data): List<Risk> {
         val now = System.currentTimeMillis() / 1000
         val window = data.hours.filter { it.time in (now - 24 * 3600)..(now + 48 * 3600) }
+        if (Weather.isExpired(data) || window.isEmpty()) {
+            val reason = context.getString(R.string.risk_no_data_reason)
+            return listOf(BLAST, BROWN_SPOT, BLB).map { Risk(it, NO_DATA, reason) }
+        }
 
         val blastHours = window.count { it.humidity >= 90 && it.temp in 20.0..28.0 }
         val blast = Risk(
@@ -72,15 +78,18 @@ object DiseaseRisk {
         when (level) {
             HIGH -> R.string.risk_high
             MEDIUM -> R.string.risk_medium
+            NO_DATA -> R.string.risk_no_data
             else -> R.string.risk_low
         }
     )
 
-    /** Text colour and pill colour for a level: red for high, gold for medium, green for low. */
+    /** Text colour and pill colour for a level: red for high, gold for medium, green for low, grey for no data. */
     fun colors(context: Context, level: Int): Pair<Int, Int> = when (level) {
         HIGH -> DiseaseInfo.color(context, BLAST) to DiseaseInfo.tint(context, BLAST)
         MEDIUM -> ContextCompat.getColor(context, R.color.risk_medium_text) to
             ContextCompat.getColor(context, R.color.risk_medium_bg)
+        NO_DATA -> ContextCompat.getColor(context, R.color.pn_on_surface_variant) to
+            ContextCompat.getColor(context, R.color.pn_outline_variant)
         else -> DiseaseInfo.color(context, DiseaseInfo.NORMAL_INDEX) to DiseaseInfo.tint(context, DiseaseInfo.NORMAL_INDEX)
     }
 }

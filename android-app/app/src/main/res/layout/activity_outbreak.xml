@@ -33,6 +33,16 @@
             android:text="@string/outbreak_empty"
             android:textColor="@color/white"
             android:visibility="gone" />
+
+        <com.google.android.material.floatingactionbutton.FloatingActionButton
+            android:id="@+id/myLocationButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="bottom|end"
+            android:layout_margin="16dp"
+            android:contentDescription="@string/outbreak_my_location"
+            android:src="@drawable/ic_my_location"
+            app:fabSize="mini" />
     </FrameLayout>
 
     <LinearLayout
@@ -56,12 +66,18 @@
             android:alpha="0.8"
             android:textAppearance="?attr/textAppearanceBodySmall" />
 
-        <LinearLayout
-            android:id="@+id/legend"
+        <HorizontalScrollView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
-            android:orientation="horizontal" />
+            android:scrollbars="none">
+
+            <com.google.android.material.chip.ChipGroup
+                android:id="@+id/filterChips"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                app:singleLine="true" />
+        </HorizontalScrollView>
 
         <TextView
             android:layout_width="match_parent"

@@ -17,6 +17,7 @@ import androidx.lifecycle.lifecycleScope
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.android.material.button.MaterialButtonToggleGroup
 import com.google.android.material.materialswitch.MaterialSwitch
+import com.google.android.material.textfield.MaterialAutoCompleteTextView
 import com.google.android.material.textfield.TextInputEditText
 import kotlinx.coroutines.launch
 
@@ -44,19 +45,26 @@ class ProfileActivity : AppCompatActivity() {
         override fun handleOnBackPressed() = closePage()
     }
 
-    private lateinit var locationSwitch: MaterialSwitch
+    private lateinit var locationGroup: MaterialButtonToggleGroup
+    /** The location choice waiting for Android's permission answer. */
+    private var pendingLocationMode = Prefs.LOCATION_OFF
     private lateinit var shareSwitch: MaterialSwitch
     private lateinit var weatherSwitch: MaterialSwitch
     private val dao by lazy { AppDatabase.get(this).diagnosisDao() }
 
     private val requestLocation =
         registerForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) {
-            if (LocationHelper.hasPermission(this)) {
-                Prefs.setSaveLocation(this, true)
-            } else {
-                locationSwitch.isChecked = false
-                Prefs.setSaveLocation(this, false)
-                Toast.makeText(this, R.string.location_permission_denied, Toast.LENGTH_LONG).show()
+            when {
+                !LocationHelper.hasPermission(this) -> {
+                    Toast.makeText(this, R.string.location_permission_denied, Toast.LENGTH_LONG).show()
+                    applyLocationMode(Prefs.LOCATION_OFF)
+                }
+                // Android 12+ lets the farmer give only "approximate": then only the district is saved
+                pendingLocationMode == Prefs.LOCATION_PRECISE && !LocationHelper.hasPrecise(this) -> {
+                    Toast.makeText(this, R.string.location_approximate_only, Toast.LENGTH_LONG).show()
+                    applyLocationMode(Prefs.LOCATION_AREA)
+                }
+                else -> applyLocationMode(pendingLocationMode)
             }
         }
 
@@ -80,8 +88,10 @@ class ProfileActivity : AppCompatActivity() {
         updateHeader()
         nameInput.setText(Prefs.userName(this))
         areaInput.setText(Prefs.area(this))
+        setupFarmPlace()
         findViewById<android.view.View>(R.id.saveProfileButton).setOnClickListener {
             Prefs.setProfile(this, nameInput.text.toString(), areaInput.text.toString())
+            Prefs.setFarmPlace(this, farmState, farmDistrict, farmGranary)
             updateHeader()
             Toast.makeText(this, R.string.profile_saved, Toast.LENGTH_SHORT).show()
             closePage()
@@ -126,18 +136,24 @@ class ProfileActivity : AppCompatActivity() {
         ttaSwitch.isChecked = Prefs.tta(this)
         ttaSwitch.setOnCheckedChangeListener { _, checked -> Prefs.setTta(this, checked) }
 
-        locationSwitch = findViewById(R.id.locationSwitch)
-        locationSwitch.isChecked = Prefs.saveLocation(this) && LocationHelper.hasPermission(this)
-        locationSwitch.setOnCheckedChangeListener { _, checked ->
-            if (!checked) {
-                Prefs.setSaveLocation(this, false)
-            } else if (LocationHelper.hasPermission(this)) {
-                Prefs.setSaveLocation(this, true)
-            } else {
-                requestLocation.launch(
-                    arrayOf(Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION)
-                )
-            }
+        locationGroup = findViewById(R.id.locationGroup)
+        // If a permission was taken away in Android settings, show what will really be saved
+        val savedMode = Prefs.locationMode(this)
+        val mode = when {
+            savedMode == Prefs.LOCATION_OFF || !LocationHelper.hasPermission(this) -> Prefs.LOCATION_OFF
+            savedMode == Prefs.LOCATION_PRECISE && !LocationHelper.hasPrecise(this) -> Prefs.LOCATION_AREA
+            else -> savedMode
+        }
+        applyLocationMode(mode)
+        locationGroup.addOnButtonCheckedListener { _, checkedId, isChecked ->
+            if (!isChecked) return@addOnButtonCheckedListener
+            chooseLocationMode(
+                when (checkedId) {
+                    R.id.locationArea -> Prefs.LOCATION_AREA
+                    R.id.locationPrecise -> Prefs.LOCATION_PRECISE
+                    else -> Prefs.LOCATION_OFF
+                }
+            )
         }
 
         weatherSwitch = findViewById(R.id.weatherSwitch)
@@ -155,6 +171,45 @@ class ProfileActivity : AppCompatActivity() {
         setupSharing()
 
         findViewById<TextView>(R.id.aboutText).text = "PaddyNet v${appVersion()}\n" + getString(R.string.about_text)
+    }
+
+    /** Asks Android only for what the choice needs: approximate for "Area only", exact for "Precise". */
+    private fun chooseLocationMode(mode: Int) {
+        val allowed = when (mode) {
+            Prefs.LOCATION_OFF -> true
+            Prefs.LOCATION_AREA -> LocationHelper.hasPermission(this)
+            else -> LocationHelper.hasPrecise(this)
+        }
+        if (allowed) {
+            applyLocationMode(mode)
+            return
+        }
+        pendingLocationMode = mode
+        requestLocation.launch(
+            if (mode == Prefs.LOCATION_PRECISE) {
+                arrayOf(Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION)
+            } else {
+                arrayOf(Manifest.permission.ACCESS_COARSE_LOCATION)
+            }
+        )
+    }
+
+    private fun applyLocationMode(mode: Int) {
+        Prefs.setLocationMode(this, mode)
+        locationGroup.check(
+            when (mode) {
+                Prefs.LOCATION_AREA -> R.id.locationArea
+                Prefs.LOCATION_PRECISE -> R.id.locationPrecise
+                else -> R.id.locationOff
+            }
+        )
+        findViewById<TextView>(R.id.locationHint).setText(
+            when (mode) {
+                Prefs.LOCATION_AREA -> R.string.location_hint_area
+                Prefs.LOCATION_PRECISE -> R.string.location_hint_precise
+                else -> R.string.location_hint_off
+            }
+        )
     }
 
     private fun setupPages(savedInstanceState: Bundle?) {
@@ -291,13 +346,61 @@ class ProfileActivity : AppCompatActivity() {
         }
     }
 
+    // The farm's place while the Account page is being edited; saved with the Save button
+    private var farmState = ""
+    private var farmDistrict = ""
+    private var farmGranary = ""
+
+    /** State, then district and granary area for that state, all picked from real lists (Places). */
+    private fun setupFarmPlace() {
+        farmState = Prefs.farmState(this)
+        farmDistrict = Prefs.farmDistrict(this)
+        farmGranary = Prefs.farmGranary(this)
+        val stateInput = findViewById<MaterialAutoCompleteTextView>(R.id.stateInput)
+        stateInput.setSimpleItems(Places.states.toTypedArray())
+        stateInput.setText(farmState, false)
+        stateInput.setOnItemClickListener { _, _, position, _ ->
+            val picked = Places.states[position]
+            if (picked != farmState) {
+                farmState = picked
+                // A state with no districts (Perlis, the Federal Territories) has just one choice: pick it
+                farmDistrict = Places.districtsOf(picked).singleOrNull().orEmpty()
+                farmGranary = ""
+                updateFarmChoices()
+            }
+        }
+        updateFarmChoices()
+    }
+
+    private fun updateFarmChoices() {
+        val districts = Places.districtsOf(farmState)
+        findViewById<View>(R.id.districtLayout).isEnabled = farmState.isNotEmpty()
+        findViewById<MaterialAutoCompleteTextView>(R.id.districtInput).apply {
+            setSimpleItems(districts.toTypedArray())
+            setText(farmDistrict, false)
+            setOnItemClickListener { _, _, position, _ -> farmDistrict = districts[position] }
+        }
+
+        // "Not in a granary area" first, then the granary areas in this state
+        val granaries = Places.granariesIn(farmState)
+        val names = listOf(getString(R.string.farm_no_granary)) + granaries.map { it.name }
+        findViewById<View>(R.id.granaryLayout).visibility = if (granaries.isEmpty()) View.GONE else View.VISIBLE
+        findViewById<MaterialAutoCompleteTextView>(R.id.granaryInput).apply {
+            setSimpleItems(names.toTypedArray())
+            setText(Places.granary(farmGranary)?.name ?: names.first(), false)
+            setOnItemClickListener { _, _, position, _ ->
+                farmGranary = if (position == 0) "" else granaries[position - 1].code
+            }
+        }
+    }
+
     private fun updateHeader() {
         val name = Prefs.userName(this)
         findViewById<View>(R.id.setupCard).visibility =
             if (name.isEmpty() && !Prefs.setupCardHidden(this)) View.VISIBLE else View.GONE
         findViewById<TextView>(R.id.profileAvatar).text = name.firstOrNull()?.uppercase() ?: "P"
         findViewById<TextView>(R.id.profileNameText).text = name.ifEmpty { getString(R.string.profile_no_name) }
-        findViewById<TextView>(R.id.profileAreaText).text = Prefs.area(this).ifEmpty { getString(R.string.home_subtitle) }
+        findViewById<TextView>(R.id.profileAreaText).text = Prefs.placeLabel(this).ifEmpty { getString(R.string.home_subtitle) }
     }
 
     private companion object {

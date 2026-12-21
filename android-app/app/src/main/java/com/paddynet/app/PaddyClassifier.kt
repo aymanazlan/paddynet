@@ -47,6 +47,8 @@ class PaddyClassifier(context: Context) : Closeable {
         const val INPUT_SIZE = 224
         val LABELS = arrayOf("Bacterial Leaf Blight", "Blast", "Brown Spot", "Normal")
 
+        /** Below this the model is not sure: the farmer is asked to retake the photo, and the scan counts for no outbreak. */
+        const val LOW_CONFIDENCE = 0.70f
         private val MEAN = floatArrayOf(0.485f, 0.456f, 0.406f)
         private val STD = floatArrayOf(0.229f, 0.224f, 0.225f)
 

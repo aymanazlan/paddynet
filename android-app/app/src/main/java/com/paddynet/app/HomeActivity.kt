@@ -1,8 +1,6 @@
 package com.paddynet.app
 
 import android.Manifest
-import android.content.ClipData
-import android.content.ClipboardManager
 import android.content.Intent
 import android.content.res.ColorStateList
 import android.content.res.Configuration
@@ -15,7 +13,6 @@ import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.core.view.ViewCompat
@@ -26,7 +23,7 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.google.android.material.progressindicator.LinearProgressIndicator
 import kotlinx.coroutines.launch
-import java.io.File
+import java.text.DateFormat
 import java.text.SimpleDateFormat
 import java.util.Calendar
 import java.util.Date
@@ -98,7 +95,6 @@ class HomeActivity : AppCompatActivity() {
             adapter = this@HomeActivity.adapter
         }
 
-        showLastCrash()
         if (savedInstanceState == null) animateIn()
         if (!Prefs.onboarded(this)) startActivity(Intent(this, OnboardingActivity::class.java))
 
@@ -129,8 +125,8 @@ class HomeActivity : AppCompatActivity() {
             name.firstOrNull()?.uppercase() ?: "P"
 
         val today = SimpleDateFormat("EEE, d MMM", Locale.getDefault()).format(Date())
-        // Profile area first, then the town from the weather, then the app's tagline
-        val area = Prefs.area(this)
+        // Profile place first, then the town from the weather, then the app's tagline
+        val area = Prefs.placeLabel(this)
             .ifEmpty { Weather.cached(this)?.place.takeIf { Prefs.weatherOn(this) }.orEmpty() }
             .ifEmpty { getString(R.string.home_subtitle) }
         findViewById<TextView>(R.id.locationText).text = "$area · $today"
@@ -189,8 +185,11 @@ class HomeActivity : AppCompatActivity() {
         val top = DiseaseRisk.assess(this, data).first()
         val (text, pill) = DiseaseRisk.colors(this, top.level)
         risk.visibility = View.VISIBLE
-        risk.text = if (top.level == DiseaseRisk.LOW) getString(R.string.risk_all_low)
-        else getString(R.string.risk_pill, DiseaseInfo.name(this, top.index), DiseaseRisk.levelName(this, top.level))
+        risk.text = when (top.level) {
+            DiseaseRisk.NO_DATA -> getString(R.string.risk_no_data_home)
+            DiseaseRisk.LOW -> getString(R.string.risk_all_low)
+            else -> getString(R.string.risk_pill, DiseaseInfo.name(this, top.index), DiseaseRisk.levelName(this, top.level))
+        }
         risk.setTextColor(text)
         ViewCompat.setBackgroundTintList(risk, ColorStateList.valueOf(pill))
     }
@@ -206,24 +205,6 @@ class HomeActivity : AppCompatActivity() {
                 animate().alpha(1f).translationY(0f).setStartDelay(i * 35L).setDuration(260).start()
             }
         }
-    }
-
-    /** Development aid: shows the error from the last crash with a Copy button, then forgets it. */
-    private fun showLastCrash() {
-        val file = File(filesDir, PaddyNetApp.CRASH_FILE)
-        if (!file.exists()) return
-        val trace = file.readText()
-        file.delete()
-        AlertDialog.Builder(this)
-            .setTitle("PaddyNet crashed last time")
-            .setMessage(trace.take(4000))
-            .setPositiveButton("Copy") { _, _ ->
-                getSystemService(ClipboardManager::class.java)
-                    .setPrimaryClip(ClipData.newPlainText("PaddyNet crash", trace))
-                Toast.makeText(this, "Copied", Toast.LENGTH_SHORT).show()
-            }
-            .setNegativeButton("Close", null)
-            .show()
     }
 
     private fun bindNav(viewId: Int, target: Class<*>) {
@@ -265,12 +246,15 @@ class HomeActivity : AppCompatActivity() {
             card.visibility = View.VISIBLE
             findViewById<TextView>(R.id.outbreakTitle).text =
                 getString(R.string.outbreak_title_fmt, DiseaseInfo.nameForLabel(this, alert.label))
-            findViewById<TextView>(R.id.outbreakText).text = getString(
-                R.string.outbreak_body_fmt,
-                alert.count,
-                OutbreakAnalyzer.RADIUS_M,
-                OutbreakAnalyzer.WINDOW_DAYS,
+            val body = if (alert.isCircle) {
+                getString(R.string.outbreak_body_fmt, alert.count, OutbreakAnalyzer.RADIUS_M, OutbreakAnalyzer.WINDOW_DAYS)
+            } else {
+                getString(R.string.outbreak_body_district_fmt, alert.count, alert.district, OutbreakAnalyzer.WINDOW_DAYS)
+            }
+            val until = getString(
+                R.string.outbreak_until_fmt, DateFormat.getDateInstance(DateFormat.MEDIUM).format(Date(alert.endsAt))
             )
+            findViewById<TextView>(R.id.outbreakText).text = "$body $until"
         }
 
         adapter.submitList(scans.take(3))
