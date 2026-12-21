@@ -38,7 +38,7 @@
     <string name="class_2">Bintik Perang</string>
     <string name="class_3">Normal (Sihat)</string>
     <string name="disease_info_0">Punca: bakteria Xanthomonas oryzae pv. oryzae.\nTanda: jalur kuning hingga putih kelabu yang basah pada hujung atau tepi daun, dengan tepi bergelombang.\nTindakan: elakkan baja nitrogen berlebihan, keringkan petak yang bertakung jika boleh, buang tunggul dan rumpai yang dijangkiti, dan gunakan benih bersih serta varieti tahan pada musim akan datang.</string>
-    <string name="disease_info_1">Punca: kulat Magnaporthe oryzae (Pyricularia oryzae).\nTanda: tompok berbentuk berlian atau gelendong dengan pusat putih kelabu dan tepi perang.\nTindakan: elakkan baja nitrogen berlebihan, pastikan petak sentiasa bertakung sekata, dan jika merebak, gunakan racun kulat yang disyorkan (cth. tricyclazole) mengikut label dan nasihat pegawai pertanian.</string>
+    <string name="disease_info_1">Punca: kulat Magnaporthe oryzae (Pyricularia oryzae).\nTanda: tompok berbentuk berlian atau gelendong dengan pusat putih kelabu dan tepi perang.\nTindakan: elakkan baja nitrogen berlebihan, pastikan petak sentiasa bertakung sekata, dan jika merebak, gunakan racun kulat yang disyorkan (cth. tricyclazole) mengikut label dan nasihat pegawai pertanian. Baja silika semasa baja asas boleh membantu mengurangkan jangkitan karah.</string>
     <string name="disease_info_2">Punca: kulat Bipolaris oryzae (Cochliobolus miyabeanus).\nTanda: bintik perang bujur kecil, selalunya berpusat kelabu dan bertepi kuning.\nTindakan: ia berkait dengan nutrien tanah yang lemah, jadi betulkan paras kalium dan silikon, gunakan benih yang dirawat, dan gunakan racun kulat hanya apabila jangkitan teruk.</string>
     <string name="disease_info_3">Tiada tanda penyakit dikesan. Daun kelihatan sihat.\nTeruskan pemantauan sawah dengan kerap, terutamanya selepas hujan lebat atau penggunaan baja yang banyak.</string>
 
@@ -164,7 +164,7 @@
 
     <!-- Layer 3 -->
     <string name="analysing">Menganalisis daun…</string>
-    <string name="analysing_hint">Memeriksa Blast, Bintik Perang dan Hawar</string>
+    <string name="analysing_hint">Memeriksa Karah, Bintik Perang dan Hawar</string>
     <string name="onboarding_skip">Langkau</string>
     <string name="onboarding_next">Seterusnya</string>
     <string name="onboarding_start">Mula</string>
@@ -172,7 +172,7 @@
     <string name="onboarding_title_1">Selamat datang ke PaddyNet</string>
     <string name="onboarding_body_1">Kesan penyakit daun padi dalam beberapa saat, terus di sawah anda.</string>
     <string name="onboarding_title_2">Imbas satu daun</string>
-    <string name="onboarding_body_2">Penuhkan bingkai dengan satu daun dalam cahaya siang. PaddyNet memeriksa Hawar Daun Bakteria, Blast dan Bintik Perang.</string>
+    <string name="onboarding_body_2">Penuhkan bingkai dengan satu daun dalam cahaya siang. PaddyNet memeriksa Hawar Daun Bakteria, Karah dan Bintik Perang.</string>
     <string name="onboarding_title_3">Luar talian dan peribadi</string>
     <string name="onboarding_body_3">AI berjalan dalam telefon anda, jadi ia berfungsi tanpa internet. Gambar anda tidak pernah keluar dari telefon ini. Perkongsian keputusan dalam talian adalah pilihan.</string>
     <string name="share_title">Perkongsian dalam talian</string>
@@ -219,7 +219,7 @@ Gambar dan nama anda tidak sekali-kali dihantar. Imbasan masih berfungsi tanpa i
     <string name="history_search_hint">Cari penyakit atau tarikh</string>
     <string name="sort">Susun</string>
     <string name="sort_newest">Terbaru dahulu</string>
-    <string name="sort_oldest">Terlama dahulu</string>
+    <string name="sort_oldest">Paling lama dahulu</string>
     <string name="sort_high">Keyakinan tertinggi</string>
     <string name="sort_low">Keyakinan terendah</string>
     <string name="sorted_by">Disusun ikut: %1$s</string>
@@ -293,7 +293,7 @@ Gambar dan nama anda tidak sekali-kali dihantar. Imbasan masih berfungsi tanpa i
     <string name="risk_medium">Sederhana</string>
     <string name="risk_low">Rendah</string>
     <string name="risk_no_data">Tiada data terkini</string>
-    <string name="risk_no_data_reason">Cuaca yang disimpan terlalu lama. Sambung ke internet untuk mengemas kini.</string>
+    <string name="risk_no_data_reason">Data cuaca yang disimpan sudah lama. Sambung ke internet untuk mengemas kini.</string>
     <string name="risk_no_data_home">Risiko penyakit: tiada data terkini</string>
     <string name="risk_all_low">Risiko penyakit: rendah</string>
     <string name="risk_pill">Risiko %1$s: %2$s</string>
@@ -316,9 +316,36 @@ Gambar dan nama anda tidak sekali-kali dihantar. Imbasan masih berfungsi tanpa i
     <string name="recheck_body">Seminggu lalu PaddyNet mengesan %1$s. Imbas petak yang sama semula untuk melihat sama ada ia semakin baik.</string>
     <string name="recheck_need_permission">Benarkan pemberitahuan supaya PaddyNet boleh mengingatkan anda.</string>
     <string name="recheck_toast">Kami akan mengingatkan anda dalam 7 hari.</string>
+    <string name="treat_title_normal">Teruskan penjagaan</string>
+    <string-array name="treat_3">
+        <item>Periksa sawah sekurang-kurangnya seminggu sekali, terutama selepas hujan lebat.</item>
+        <item>Ikut jadual baja yang disyorkan. Elakkan baja nitrogen (urea) berlebihan.</item>
+        <item>Kekalkan paras air yang sekata dalam petak.</item>
+        <item>Bersihkan rumpai dan tunggul lama di batas.</item>
+        <item>Jika nampak tompok atau jalur baru, imbas daun itu semula.</item>
+    </string-array>
+    <string name="notsure_title">Keputusan kurang pasti: apa perlu dibuat</string>
+    <string-array name="notsure_items">
+        <item>Ambil gambar semula: satu daun memenuhi skrin, dalam cahaya siang, tanpa flash.</item>
+        <item>Imbas 2 hingga 3 daun lain dari rumpun yang sama.</item>
+        <item>Jangan sembur racun berdasarkan keputusan ini sahaja.</item>
+        <item>Jika tanda merebak, rujuk pegawai pertanian.</item>
+    </string-array>
+    <string name="contact_title">Bila perlu hubungi pegawai pertanian</string>
+    <string-array name="contact_items">
+        <item>Tanda yang sama muncul pada banyak rumpun, bukan beberapa daun sahaja.</item>
+        <item>Tanda merebak ke petak jiran dalam beberapa hari.</item>
+        <item>Ada tanda pada leher tangkai atau tangkai padi (karah tangkai).</item>
+        <item>Padi sedang bunting atau berbunga, dan daun bendera dijangkiti.</item>
+        <item>Anda mahu menyembur racun: tanya jenis dan sukatan yang betul dahulu.</item>
+        <item>Aplikasi memberi \"Kurang pasti\" dua kali untuk daun yang sama.</item>
+    </string-array>
+    <string name="contact_who">Hubungi Pejabat Pertanian Daerah (DOA) terdekat, atau pejabat %1$s di kawasan anda.</string>
+    <string name="contact_who_no_granary">Hubungi Pejabat Pertanian Daerah (DOA) terdekat.</string>
+    <string name="advice_sources">Sumber nasihat: panduan pengurusan penyakit padi PhilRice (2023), maklumat MADA dan MARDI tentang Pengurusan Perosak Bersepadu. Nasihat ini umum. Ikut nasihat pegawai pertanian di kawasan anda.</string>
     <string-array name="treat_0">
         <item>Berhenti menambah baja nitrogen (urea) buat masa ini.</item>
-        <item>Keringkan air bertakung dari petak selama beberapa hari, jika boleh.</item>
+        <item>Elakkan petak dibanjiri air. Kekalkan air cetek (lebih kurang 2 hingga 3 cm).</item>
         <item>Cabut rumpai yang dijangkiti dan tunggul lama di sekitar petak.</item>
         <item>Jangan biarkan air dari petak ini mengalir ke petak yang sihat.</item>
         <item>Maklumkan pejabat DOA terdekat jika ia merebak dengan cepat.</item>
@@ -337,7 +364,7 @@ Gambar dan nama anda tidak sekali-kali dihantar. Imbasan masih berfungsi tanpa i
         <item>Sembur racun kulat hanya jika bintik merebak dengan cepat.</item>
         <item>Gunakan benih yang dirawat pada musim akan datang.</item>
     </string-array>
-    <string name="location_off">Tutup</string>
+    <string name="location_off">Dimatikan</string>
     <string name="location_area">Kawasan sahaja</string>
     <string name="location_precise">Tepat</string>
     <string name="location_hint_off">Imbasan tidak ditanda dengan lokasi, jadi Peta wabak kekal kosong.</string>

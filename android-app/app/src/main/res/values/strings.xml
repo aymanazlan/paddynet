@@ -38,7 +38,7 @@
     <string name="class_2">Brown Spot</string>
     <string name="class_3">Normal</string>
     <string name="disease_info_0">Cause: bacterium Xanthomonas oryzae pv. oryzae.\nSigns: water-soaked, yellow to greyish-white streaks starting from the leaf tip or edges, with wavy margins.\nWhat to do: avoid excess nitrogen, drain flooded fields where possible, remove infected stubble and weeds, and use clean seed and resistant varieties next season.</string>
-    <string name="disease_info_1">Cause: fungus Magnaporthe oryzae (Pyricularia oryzae).\nSigns: diamond or spindle-shaped lesions with grey-white centres and brown borders.\nWhat to do: avoid excess nitrogen, keep fields evenly flooded, and if it is spreading, apply a recommended fungicide (e.g. tricyclazole) following the label and local extension advice.</string>
+    <string name="disease_info_1">Cause: fungus Magnaporthe oryzae (Pyricularia oryzae).\nSigns: diamond or spindle-shaped lesions with grey-white centres and brown borders.\nWhat to do: avoid excess nitrogen, keep fields evenly flooded, and if it is spreading, apply a recommended fungicide (e.g. tricyclazole) following the label and local extension advice. Silica fertiliser at basal application can help reduce blast infection.</string>
     <string name="disease_info_2">Cause: fungus Bipolaris oryzae (Cochliobolus miyabeanus).\nSigns: small oval brown spots, often with a grey centre and yellow halo.\nWhat to do: it is linked to poor soil nutrition, so correct potassium and silicon levels, use treated seed, and apply a fungicide only when infection is severe.</string>
     <string name="disease_info_3">No disease symptoms detected. The leaf looks healthy.\nKeep monitoring the field regularly, especially after heavy rain or heavy fertiliser use.</string>
 
@@ -316,9 +316,36 @@ Your photos and name are never sent. Scanning still works offline. You can turn 
     <string name="recheck_body">A week ago PaddyNet found %1$s. Scan the same plot again to see if it is better.</string>
     <string name="recheck_need_permission">Allow notifications so PaddyNet can remind you.</string>
     <string name="recheck_toast">We will remind you in 7 days.</string>
+    <string name="treat_title_normal">Keep it healthy</string>
+    <string-array name="treat_3">
+        <item>Check the field at least once a week, especially after heavy rain.</item>
+        <item>Follow the recommended fertiliser schedule. Avoid too much nitrogen (urea).</item>
+        <item>Keep the water level in the plot even.</item>
+        <item>Clear weeds and old stubble on the bunds.</item>
+        <item>If you see new spots or streaks, scan that leaf again.</item>
+    </string-array>
+    <string name="notsure_title">Result not sure: what to do</string>
+    <string-array name="notsure_items">
+        <item>Retake the photo: one leaf filling the screen, in daylight, no flash.</item>
+        <item>Scan 2 to 3 other leaves from the same clump.</item>
+        <item>Do not spray based on this result alone.</item>
+        <item>If the signs are spreading, ask an agriculture officer.</item>
+    </string-array>
+    <string name="contact_title">When to contact an agriculture officer</string>
+    <string-array name="contact_items">
+        <item>The same signs show on many clumps, not just a few leaves.</item>
+        <item>The signs spread to neighbouring plots within a few days.</item>
+        <item>There are signs on the panicle neck or panicle (neck blast).</item>
+        <item>The crop is at booting or flowering and the flag leaf is infected.</item>
+        <item>You plan to spray: ask for the right product and dose first.</item>
+        <item>The app says \"Not sure\" twice for the same leaf.</item>
+    </string-array>
+    <string name="contact_who">Contact your nearest District Agriculture Office (DOA), or the %1$s office in your area.</string>
+    <string name="contact_who_no_granary">Contact your nearest District Agriculture Office (DOA).</string>
+    <string name="advice_sources">Advice sources: PhilRice rice disease management guide (2023), MADA and MARDI information on Integrated Pest Management. This advice is general. Follow your local agriculture officer.</string>
     <string-array name="treat_0">
         <item>Stop adding nitrogen (urea) fertiliser for now.</item>
-        <item>Drain standing water from the plot for a few days, if you can.</item>
+        <item>Avoid flooding the plot. Keep the water shallow (about 2 to 3 cm).</item>
         <item>Pull out infected weeds and old stubble around the plot.</item>
         <item>Do not let water flow from this plot into healthy plots.</item>
         <item>Tell your nearest DOA office if it spreads quickly.</item>
