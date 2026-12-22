@@ -62,6 +62,14 @@
                     android:textAppearance="?attr/textAppearanceBodyMedium"
                     android:textColor="@color/pn_on_surface_variant" />
             </LinearLayout>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:text="@string/advice_sources"
+                android:textAppearance="?attr/textAppearanceBodySmall"
+                android:textColor="@color/pn_on_surface_variant" />
         </LinearLayout>
     </ScrollView>
 

@@ -124,7 +124,7 @@ class OutbreakActivity : AppCompatActivity() {
                 val name = DiseaseInfo.nameForLabel(this, alert.label)
                 val until = dayFormat.format(Date(alert.endsAt))
                 if (alert.isCircle) {
-                    getString(R.string.outbreak_line_circle, name, alert.count, OutbreakAnalyzer.RADIUS_M, until)
+                    getString(R.string.outbreak_line_circle, name, alert.count, OutbreakAnalyzer.RADIUS_KM, until)
                 } else {
                     getString(R.string.outbreak_line_district, name, alert.count, alert.district, until)
                 }

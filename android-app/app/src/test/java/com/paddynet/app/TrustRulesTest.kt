@@ -26,6 +26,22 @@ class TrustRulesTest {
     }
 
     @Test
+    fun diseasedThisWeekSkipsHealthyWeakAndOld() {
+        val healthy = scan(0.95f).copy(label = PaddyClassifier.LABELS[DiseaseInfo.NORMAL_INDEX])
+        val old = scan(0.95f).copy(timestamp = now - 8 * 24 * 3_600_000L)
+        assertEquals(1, OutbreakAnalyzer.diseasedThisWeek(listOf(scan(0.9f), scan(0.439f), healthy, old), now))
+    }
+
+    @Test
+    fun weakResultNeverGetsTreatmentSteps() {
+        for (i in PaddyClassifier.LABELS.indices) assertEquals(Advice.NOT_SURE, Advice.of(i, 0.699f))
+        for (i in 0..2) assertEquals(Advice.TREAT, Advice.of(i, 0.70f))
+        assertEquals(Advice.KEEP_HEALTHY, Advice.of(DiseaseInfo.NORMAL_INDEX, 0.70f))
+        assertFalse(Advice.KEEP_HEALTHY.showsContact)
+        assertFalse(Advice.NOT_SURE.showsRecheck)
+    }
+
+    @Test
     fun forecastExpiresAfterADay() {
         val current = Weather.Current(27.0, 34.0, 93, 0.0, 51, true, 5.0)
         fun data(hoursOld: Int) =

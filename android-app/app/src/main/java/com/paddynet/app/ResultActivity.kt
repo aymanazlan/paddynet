@@ -8,8 +8,11 @@ import android.content.Intent
 import android.graphics.Bitmap
 import android.os.Build
 import android.os.Bundle
-import android.util.Log
+import android.text.SpannableStringBuilder
+import android.text.Spanned
 import android.text.format.DateFormat
+import android.text.style.BulletSpan
+import android.util.Log
 import android.view.View
 import android.widget.CheckBox
 import android.widget.ImageView
@@ -36,6 +39,7 @@ import kotlinx.coroutines.withContext
 class ResultActivity : AppCompatActivity() {
 
     companion object {
+        private const val NOT_SURE_OFFSET = 100
         const val EXTRA_IMAGE_PATH = "image_path"
         const val EXTRA_USE_TTA = "use_tta"
         /** True for a photo picked from the gallery: where it was taken is unknown, so it gets no location. */
@@ -232,9 +236,11 @@ class ResultActivity : AppCompatActivity() {
         findViewById<View>(R.id.warningText).visibility =
             if (probs[top] < PaddyClassifier.LOW_CONFIDENCE) View.VISIBLE else View.GONE
         findViewById<TextView>(R.id.metaText).text =
-            if (usedTta) getString(R.string.meta_tta, inferenceMs) else getString(R.string.meta_single, inferenceMs)
+            getString(if (usedTta) R.string.meta_tta else R.string.meta_single, seconds(inferenceMs))
         findViewById<View>(R.id.allClassesTitle).visibility = View.VISIBLE
-        findViewById<View>(R.id.infoCard).visibility = View.VISIBLE
+        // A weak result must not show spraying advice for a disease it is not sure about
+        findViewById<View>(R.id.infoCard).visibility =
+            if (Advice.of(top, probs[top]) == Advice.NOT_SURE) View.GONE else View.VISIBLE
         findViewById<View>(R.id.learnMoreButton).visibility = View.VISIBLE
         findViewById<TextView>(R.id.infoText).text = DiseaseInfo.info(this, top)
         showTreatment(top)
@@ -275,9 +281,13 @@ class ResultActivity : AppCompatActivity() {
         findViewById<View>(R.id.learnMoreButton).visibility = View.GONE
         findViewById<View>(R.id.feedbackCard).visibility = View.GONE
         findViewById<View>(R.id.treatCard).visibility = View.GONE
+        findViewById<View>(R.id.contactCard).visibility = View.GONE
         findViewById<View>(R.id.shareRow).visibility = View.GONE
         findViewById<View>(R.id.tipsCard).visibility = View.VISIBLE
     }
+
+    /** "0.1", or two decimals for very fast scans ("0.04"), so it never shows 0.0. */
+    private fun seconds(ms: Long): String = (if (ms < 95) "%.2f" else "%.1f").format(ms / 1000.0)
 
     private fun shareResult() {
         if (shownTop < 0) return
@@ -310,23 +320,32 @@ class ResultActivity : AppCompatActivity() {
 
     /** The "What to do now" checklist and the re-check reminder; only for a disease. */
     private fun showTreatment(top: Int) {
-        val card = findViewById<View>(R.id.treatCard)
-        val steps = when (top) {
-            0 -> R.array.treat_0
-            1 -> R.array.treat_1
-            2 -> R.array.treat_2
-            else -> null
-        }?.let { resources.getStringArray(it) }
-        if (steps == null) {
-            card.visibility = View.GONE
-            return
-        }
-        card.visibility = View.VISIBLE
+        val advice = Advice.of(top, shownConfidence)
+        val steps = resources.getStringArray(
+            when {
+                advice == Advice.NOT_SURE -> R.array.notsure_items
+                top == 0 -> R.array.treat_0
+                top == 1 -> R.array.treat_1
+                top == 2 -> R.array.treat_2
+                else -> R.array.treat_3
+            }
+        )
+        // "Not sure" steps are stored at their own positions, apart from the disease checklists
+        val offset = if (advice == Advice.NOT_SURE) NOT_SURE_OFFSET else 0
+        findViewById<View>(R.id.treatCard).visibility = View.VISIBLE
+        findViewById<TextView>(R.id.treatTitle).setText(
+            when (advice) {
+                Advice.TREAT -> R.string.treat_title
+                Advice.KEEP_HEALTHY -> R.string.treat_title_normal
+                Advice.NOT_SURE -> R.string.notsure_title
+            }
+        )
+        showContact(advice)
         val list = findViewById<LinearLayout>(R.id.treatList)
         val progress = findViewById<TextView>(R.id.treatProgress)
         val done = if (savedId >= 0) Prefs.treatDone(this, savedId).toMutableSet() else mutableSetOf()
         fun updateProgress() {
-            progress.text = getString(R.string.treat_progress, done.size, steps.size)
+            progress.text = getString(R.string.treat_progress, steps.indices.count { it + offset in done }, steps.size)
         }
         list.removeAllViews()
         steps.forEachIndexed { i, step ->
@@ -334,11 +353,11 @@ class ResultActivity : AppCompatActivity() {
                 text = step
                 textSize = 14f
                 setTextColor(ContextCompat.getColor(this@ResultActivity, R.color.pn_on_surface))
-                isChecked = i in done
+                isChecked = i + offset in done
                 // Ticks are kept per scan, so they come back when opened from History
                 isEnabled = savedId >= 0
                 setOnCheckedChangeListener { _, checked ->
-                    if (checked) done.add(i) else done.remove(i)
+                    if (checked) done.add(i + offset) else done.remove(i + offset)
                     if (savedId >= 0) Prefs.setTreatDone(this@ResultActivity, savedId, done)
                     updateProgress()
                 }
@@ -346,7 +365,28 @@ class ResultActivity : AppCompatActivity() {
             list.addView(box)
         }
         updateProgress()
+        // A reminder that is already set stays visible, so it can still be cancelled
+        val reminderSet = savedId >= 0 && Recheck.dueAt(this, savedId) > System.currentTimeMillis()
+        val recheck = if (advice.showsRecheck || reminderSet) View.VISIBLE else View.GONE
+        findViewById<View>(R.id.recheckDivider).visibility = recheck
+        findViewById<View>(R.id.recheckRow).visibility = recheck
         showRecheck()
+    }
+
+    /** When and who to ask for help, naming the granary agency picked in Profile. */
+    private fun showContact(advice: Advice) {
+        findViewById<View>(R.id.contactCard).visibility = if (advice.showsContact) View.VISIBLE else View.GONE
+        val gap = (4 * resources.displayMetrics.density).toInt()
+        findViewById<TextView>(R.id.contactList).text = SpannableStringBuilder().apply {
+            resources.getStringArray(R.array.contact_items).forEachIndexed { i, item ->
+                if (i > 0) append("\n")
+                append(item, BulletSpan(gap * 2), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+            }
+        }
+        // "MADA (Muda)" is shown as "MADA"
+        val agency = Places.granary(Prefs.farmGranary(this))?.name?.substringBefore(" (")
+        findViewById<TextView>(R.id.contactWho).text =
+            if (agency == null) getString(R.string.contact_who_no_granary) else getString(R.string.contact_who, agency)
     }
 
     private fun showRecheck() {

@@ -23,7 +23,6 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.google.android.material.progressindicator.LinearProgressIndicator
 import kotlinx.coroutines.launch
-import java.text.DateFormat
 import java.text.SimpleDateFormat
 import java.util.Calendar
 import java.util.Date
@@ -219,8 +218,7 @@ class HomeActivity : AppCompatActivity() {
         findViewById<TextView>(R.id.statTotal).text = total.toString()
         findViewById<TextView>(R.id.statHealthy).text =
             if (total == 0) dash else "${(scans.count { it.label == healthyLabel } * 100f / total).roundToInt()}%"
-        findViewById<TextView>(R.id.statConfidence).text =
-            if (total == 0) dash else "${(scans.map { it.confidence }.average() * 100).roundToInt()}%"
+        findViewById<TextView>(R.id.statDiseasedWeek).text = OutbreakAnalyzer.diseasedThisWeek(scans).toString()
 
         val container = findViewById<LinearLayout>(R.id.breakdownContainer)
         container.removeAllViews()
@@ -246,15 +244,12 @@ class HomeActivity : AppCompatActivity() {
             card.visibility = View.VISIBLE
             findViewById<TextView>(R.id.outbreakTitle).text =
                 getString(R.string.outbreak_title_fmt, DiseaseInfo.nameForLabel(this, alert.label))
-            val body = if (alert.isCircle) {
-                getString(R.string.outbreak_body_fmt, alert.count, OutbreakAnalyzer.RADIUS_M, OutbreakAnalyzer.WINDOW_DAYS)
+            // Short on purpose: the map screen says until when, and that these are only the user's own scans
+            findViewById<TextView>(R.id.outbreakText).text = if (alert.isCircle) {
+                getString(R.string.outbreak_body_fmt, alert.count, OutbreakAnalyzer.RADIUS_KM, OutbreakAnalyzer.WINDOW_DAYS)
             } else {
                 getString(R.string.outbreak_body_district_fmt, alert.count, alert.district, OutbreakAnalyzer.WINDOW_DAYS)
             }
-            val until = getString(
-                R.string.outbreak_until_fmt, DateFormat.getDateInstance(DateFormat.MEDIUM).format(Date(alert.endsAt))
-            )
-            findViewById<TextView>(R.id.outbreakText).text = "$body $until"
         }
 
         adapter.submitList(scans.take(3))

@@ -382,6 +382,7 @@
                                 android:layout_width="0dp"
                                 android:layout_height="wrap_content"
                                 android:layout_weight="1"
+                                android:id="@+id/treatTitle"
                                 android:text="@string/treat_title"
                                 android:textAppearance="?attr/textAppearanceTitleSmall" />
 
@@ -402,12 +403,14 @@
                             android:orientation="vertical" />
 
                         <View
+                            android:id="@+id/recheckDivider"
                             android:layout_width="match_parent"
                             android:layout_height="1dp"
                             android:layout_marginVertical="10dp"
                             android:background="@color/pn_outline_variant" />
 
                         <LinearLayout
+                            android:id="@+id/recheckRow"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:orientation="vertical">
@@ -425,6 +428,47 @@
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="8dp" />
                         </LinearLayout>
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+                <!-- When to contact an agriculture officer: plain bullets, nothing to tick -->
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/contactCard"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="14dp"
+                    android:visibility="gone"
+                    app:cardBackgroundColor="@color/pn_card"
+                    app:cardCornerRadius="20dp"
+                    app:cardElevation="0dp"
+                    app:strokeWidth="0dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="16dp">
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="@string/contact_title"
+                            android:textAppearance="?attr/textAppearanceTitleSmall" />
+
+                        <TextView
+                            android:id="@+id/contactList"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="6dp"
+                            android:textAppearance="?attr/textAppearanceBodyMedium" />
+
+                        <TextView
+                            android:id="@+id/contactWho"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="6dp"
+                            android:fontFamily="@font/nunito_bold"
+                            android:textAppearance="?attr/textAppearanceBodyMedium" />
                     </LinearLayout>
                 </com.google.android.material.card.MaterialCardView>
 

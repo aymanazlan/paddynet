@@ -3,7 +3,7 @@
 
     <!-- Camera -->
     <string name="camera_hint">Fill the frame with one rice leaf, in good light</string>
-    <string name="tta">TTA</string>
+    <string name="tta">Extra check</string>
     <string name="live">Live</string>
     <string name="capture">Capture</string>
     <string name="gallery">Gallery</string>
@@ -26,8 +26,8 @@
     <string name="not_leaf_title">No rice leaf detected</string>
     <string name="not_leaf_body">This photo does not look like a rice leaf. Move closer so one leaf fills most of the frame, then try again.</string>
     <string name="confidence_fmt">Confidence: %1$.1f%%</string>
-    <string name="meta_tta">TTA: 3 views (original, flip, brightness) · %1$d ms</string>
-    <string name="meta_single">Single view · %1$d ms</string>
+    <string name="meta_tta">Checked 3 ways · %1$s s</string>
+    <string name="meta_single">Checked once · %1$s s</string>
     <string name="err_no_image">No image</string>
     <string name="err_analysis_failed">Analysis failed: %1$s</string>
     <string name="err_record_not_found">Record not found</string>
@@ -38,7 +38,7 @@
     <string name="class_2">Brown Spot</string>
     <string name="class_3">Normal</string>
     <string name="disease_info_0">Cause: bacterium Xanthomonas oryzae pv. oryzae.\nSigns: water-soaked, yellow to greyish-white streaks starting from the leaf tip or edges, with wavy margins.\nWhat to do: avoid excess nitrogen, drain flooded fields where possible, remove infected stubble and weeds, and use clean seed and resistant varieties next season.</string>
-    <string name="disease_info_1">Cause: fungus Magnaporthe oryzae (Pyricularia oryzae).\nSigns: diamond or spindle-shaped lesions with grey-white centres and brown borders.\nWhat to do: avoid excess nitrogen, keep fields evenly flooded, and if it is spreading, apply a recommended fungicide (e.g. tricyclazole) following the label and local extension advice.</string>
+    <string name="disease_info_1">Cause: fungus Magnaporthe oryzae (Pyricularia oryzae).\nSigns: diamond or spindle-shaped lesions with grey-white centres and brown borders.\nWhat to do: avoid excess nitrogen, keep fields evenly flooded, and if it is spreading, apply a recommended fungicide (e.g. tricyclazole) following the label and local extension advice. Silica fertiliser at basal application can help reduce blast infection.</string>
     <string name="disease_info_2">Cause: fungus Bipolaris oryzae (Cochliobolus miyabeanus).\nSigns: small oval brown spots, often with a grey centre and yellow halo.\nWhat to do: it is linked to poor soil nutrition, so correct potassium and silicon levels, use treated seed, and apply a fungicide only when infection is severe.</string>
     <string name="disease_info_3">No disease symptoms detected. The leaf looks healthy.\nKeep monitoring the field regularly, especially after heavy rain or heavy fertiliser use.</string>
 
@@ -62,7 +62,7 @@
     <string name="scan_leaf">Scan a leaf</string>
     <string name="stat_total">Total scans</string>
     <string name="stat_healthy">Healthy</string>
-    <string name="stat_avg_conf">Avg confidence</string>
+    <string name="stat_diseased_week">Diseased this week</string>
     <string name="breakdown_title">Disease breakdown</string>
     <string name="recent_title">Recent scans</string>
     <string name="recent_empty">No scans yet.</string>
@@ -80,13 +80,13 @@
     <string name="profile_language">Language</string>
     <string name="lang_en">English</string>
     <string name="lang_ms">Bahasa Melayu</string>
-    <string name="profile_tta_default">Use TTA for scans</string>
+    <string name="profile_tta_default">Extra check for scans (TTA)</string>
     <string name="profile_save_location">Location with scans</string>
     <string name="profile_save">Save profile</string>
     <string name="profile_saved">Profile saved</string>
     <string name="profile_about">About</string>
     <!-- No format arguments here, so the % signs are safe; the version is added in code -->
-    <string name="about_text" formatted="false">MobileNetV4-Small, 4 classes\nTest accuracy 94.92% (95.62% with TTA)\nPhotos stay on this phone. Results are shared only if you turn it on.</string>
+    <string name="about_text" formatted="false">MobileNetV4-Small, 4 classes\nTest accuracy 95.8% on 1,004 test photos\nPhotos stay on this phone. Results are shared only if you turn it on.</string>
     <string name="location_permission_denied">Location permission was not given, so scans will not be tagged.</string>
 
     <!-- Library -->
@@ -130,7 +130,7 @@
     <string name="greet_with_name">%1$s, %2$s</string>
     <string name="hero_title">Check your paddy\nin seconds</string>
     <string name="outbreak_title_fmt">Possible %1$s outbreak</string>
-    <string name="outbreak_body_fmt">%1$d scans within %2$d m in %3$d days. Based on your scans only.</string>
+    <string name="outbreak_body_fmt">%1$d scans within %2$d km · last %3$d days</string>
     <string name="map_short">Map</string>
     <string name="shortcut_news">Paddy news</string>
     <string name="see_all">See all</string>
@@ -214,7 +214,7 @@ Your photos and name are never sent. Scanning still works offline. You can turn 
     <string name="section_scanning">Scanning</string>
     <string name="section_privacy">Privacy and data</string>
     <string name="profile_theme">Theme</string>
-    <string name="profile_tta_hint">Checks 3 versions of each photo for a steadier result. Slightly slower.</string>
+    <string name="profile_tta_hint">Checks 3 versions of each photo (original, flipped, brighter) for a steadier result. Slightly slower.</string>
     <string name="profile_no_name">Set your name below</string>
     <string name="history_search_hint">Search disease or date</string>
     <string name="sort">Sort</string>
@@ -237,7 +237,7 @@ Your photos and name are never sent. Scanning still works offline. You can turn 
     <string name="tips_body">• Fill the frame with one leaf, about a hand\'s length away.\n• Scan in daylight, out of strong shadow. Use the torch if it is dark.\n• Hold still and tap the leaf on screen to focus.\n• Lay the leaf flat on your palm or a plain background.\n• Wipe off water drops and mud first.</string>
     <string name="row_account_sub">Your name, farm or area</string>
     <string name="row_appearance_sub">Theme, language</string>
-    <string name="row_scanning_sub">TTA, tips for a clear scan</string>
+    <string name="row_scanning_sub">Extra check, tips for a clear scan</string>
     <string name="row_privacy_sub">Weather, location, online sharing</string>
     <string name="row_about_sub">Version, model accuracy</string>
     <string name="setup_title">Finish your profile</string>
@@ -316,9 +316,36 @@ Your photos and name are never sent. Scanning still works offline. You can turn 
     <string name="recheck_body">A week ago PaddyNet found %1$s. Scan the same plot again to see if it is better.</string>
     <string name="recheck_need_permission">Allow notifications so PaddyNet can remind you.</string>
     <string name="recheck_toast">We will remind you in 7 days.</string>
+    <string name="treat_title_normal">Keep it healthy</string>
+    <string-array name="treat_3">
+        <item>Check the field at least once a week, especially after heavy rain.</item>
+        <item>Follow the recommended fertiliser schedule. Avoid too much nitrogen (urea).</item>
+        <item>Keep the water level in the plot even.</item>
+        <item>Clear weeds and old stubble on the bunds.</item>
+        <item>If you see new spots or streaks, scan that leaf again.</item>
+    </string-array>
+    <string name="notsure_title">Result not sure: what to do</string>
+    <string-array name="notsure_items">
+        <item>Retake the photo: one leaf filling the screen, in daylight, no flash.</item>
+        <item>Scan 2 to 3 other leaves from the same clump.</item>
+        <item>Do not spray based on this result alone.</item>
+        <item>If the signs are spreading, ask an agriculture officer.</item>
+    </string-array>
+    <string name="contact_title">When to contact an agriculture officer</string>
+    <string-array name="contact_items">
+        <item>The same signs show on many clumps, not just a few leaves.</item>
+        <item>The signs spread to neighbouring plots within a few days.</item>
+        <item>There are signs on the panicle neck or panicle (neck blast).</item>
+        <item>The crop is at booting or flowering and the flag leaf is infected.</item>
+        <item>You plan to spray: ask for the right product and dose first.</item>
+        <item>The app says \"Not sure\" twice for the same leaf.</item>
+    </string-array>
+    <string name="contact_who">Contact your nearest District Agriculture Office (DOA), or the %1$s office in your area.</string>
+    <string name="contact_who_no_granary">Contact your nearest District Agriculture Office (DOA).</string>
+    <string name="advice_sources">Advice sources: PhilRice rice disease management guide (2023), MADA and MARDI information on Integrated Pest Management. This advice is general. Follow your local agriculture officer.</string>
     <string-array name="treat_0">
         <item>Stop adding nitrogen (urea) fertiliser for now.</item>
-        <item>Drain standing water from the plot for a few days, if you can.</item>
+        <item>Avoid flooding the plot. Keep the water shallow (about 2 to 3 cm).</item>
         <item>Pull out infected weeds and old stubble around the plot.</item>
         <item>Do not let water flow from this plot into healthy plots.</item>
         <item>Tell your nearest DOA office if it spreads quickly.</item>
@@ -344,10 +371,10 @@ Your photos and name are never sent. Scanning still works offline. You can turn 
     <string name="location_hint_area">Saves only your district, e.g. Kuala Muda, Kedah. Scans are not shown as dots on the map, but outbreak alerts still work by district.</string>
     <string name="location_hint_precise">Saves the exact spot of each scan for the Outbreak map. If you share results online, it is rounded to about 100 m.</string>
     <string name="location_approximate_only">Android gave only approximate location, so PaddyNet will save your district only.</string>
-    <string name="outbreak_body_district_fmt">%1$d scans in %2$s in %3$d days. Based on your scans only.</string>
+    <string name="outbreak_body_district_fmt">%1$d scans in %2$s · last %3$d days</string>
     <string name="outbreak_until_fmt">Shown until %1$s unless there are new scans.</string>
     <string name="outbreak_alert_header">Possible outbreak (last %1$d days, your scans only):</string>
-    <string name="outbreak_line_circle">• %1$s: %2$d scans within %3$d m (circle on the map), until %4$s</string>
+    <string name="outbreak_line_circle">• %1$s: %2$d scans within %3$d km (circle on the map), until %4$s</string>
     <string name="outbreak_line_district">• %1$s: %2$d scans in %3$s, until %4$s</string>
     <string name="outbreak_area_only_fmt">%1$d scans saved by area only (not shown on the map)</string>
     <string name="farm_title">Where is your farm?</string>

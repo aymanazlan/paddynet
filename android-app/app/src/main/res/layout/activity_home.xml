@@ -366,7 +366,7 @@
                         android:padding="12dp">
 
                         <TextView
-                            android:id="@+id/statConfidence"
+                            android:id="@+id/statDiseasedWeek"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:textAppearance="?attr/textAppearanceHeadlineSmall" />
@@ -374,7 +374,7 @@
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="@string/stat_avg_conf"
+                            android:text="@string/stat_diseased_week"
                             android:textAppearance="?attr/textAppearanceBodySmall"
                             android:textColor="@color/pn_on_surface_variant" />
                     </LinearLayout>
