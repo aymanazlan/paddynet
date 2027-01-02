@@ -212,6 +212,10 @@ body.demo #demo{opacity:1;visibility:visible;transition:opacity .6s var(--ease)}
 #slidesBtn::before{content:"";width:12px;height:9px;border:2px solid currentColor;border-radius:2px}
 body.demo:not(.idle) #slidesBtn{opacity:1;visibility:visible}
 body.demo #demoBtn,body.demo .ui,body.demo #prog,body.demo #notes{display:none}
+
+#musBtn{position:fixed;left:122px;bottom:12px;z-index:41;height:34px;padding:0 14px;border-radius:99px;border:1px solid rgba(234,246,242,.35);background:rgba(10,38,36,.85);color:var(--text);font:800 12px Nunito;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;opacity:0;visibility:hidden;transition:opacity .4s}
+body.demo:not(.idle) #musBtn{opacity:1;visibility:visible}
+#musBtn.off{color:var(--muted);text-decoration:line-through}
 </style>
 </head>
 <body data-s="0" data-st="0">
@@ -389,6 +393,9 @@ body.demo #demoBtn,body.demo .ui,body.demo #prog,body.demo #notes{display:none}
 <div id="prog"></div>
 <button id="demoBtn" title="Play demo video (D)">Demo</button>
 <div id="demo"><video id="demoVid" muted loop playsinline preload="auto" src="demo.mp4"></video></div>
+<button id="musBtn" title="Music on/off (M). Shift+M picks a music file">♪ Music</button>
+<input id="musFile" type="file" accept="audio/*" hidden>
+<audio id="mus" loop preload="auto"></audio>
 <button id="slidesBtn" title="Back to slides (D or Esc)">Slides</button>
 <div class="ui"><span id="count">01 / 06</span><button id="nb" title="Speaker notes (N)">N</button><button id="fb" title="Full screen (F)">⤢</button><button id="pb">‹</button><button id="xb">›</button></div>
 <div id="notes"><b>Speaker notes</b><span id="nt"></span></div>
@@ -448,13 +455,30 @@ const dv=document.getElementById('demoVid');
 function demoSrc(){ if(dv.src) return; const e=document.getElementById('demo64');
   if(e){const b=atob(e.textContent.trim()),u=new Uint8Array(b.length);for(let k=0;k<b.length;k++)u[k]=b.charCodeAt(k);dv.src=URL.createObjectURL(new Blob([u],{type:'video/mp4'}));}
   else dv.src='demo.mp4'; }
+const mu=document.getElementById('mus'),mb=document.getElementById('musBtn'),mf=document.getElementById('musFile');
+const VOL=0.22; let muted=false, fadeT=null;
+try{muted=localStorage.getItem('pn_mute')==='1'}catch(e){}
+function fade(to,ms,done){clearInterval(fadeT);const from=mu.volume,t0=performance.now();fadeT=setInterval(()=>{const k=Math.min((performance.now()-t0)/ms,1);mu.volume=from+(to-from)*k;if(k>=1){clearInterval(fadeT);done&&done();}},40);}
+function musSrc(){ if(mu.src) return true; const e=document.getElementById('mus64');
+  if(e){const b=atob(e.textContent.trim()),u=new Uint8Array(b.length);for(let k=0;k<b.length;k++)u[k]=b.charCodeAt(k);mu.src=URL.createObjectURL(new Blob([u],{type:e.dataset.type||'audio/mpeg'}));return true;}
+  return false; }
+function musUI(){mb.classList.toggle('off',muted||!mu.src);mb.textContent=mu.src?'♪ Music':'♪ Add music';}
+function musPlay(){ if(muted||!musSrc()){musUI();return;} mu.volume=0; mu.play().then(()=>fade(VOL,2500)).catch(()=>{}); musUI(); }
+function musStop(){ if(!mu.src)return; fade(0,700,()=>mu.pause()); }
+function musToggle(){ if(!mu.src&&!musSrc()){mf.click();return;} muted=!muted; try{localStorage.setItem('pn_mute',muted?'1':'0')}catch(e){}
+  if(muted)musStop(); else if(B.classList.contains('demo'))musPlay(); musUI(); }
+mf.onchange=()=>{const f=mf.files[0]; if(!f)return; mu.src=URL.createObjectURL(f); muted=false; if(B.classList.contains('demo'))musPlay(); musUI();};
+mb.onclick=e=>{e.stopPropagation();musToggle()};
+musUI();
 function demo(on){ B.classList.toggle('demo',on);
-  if(on){demoSrc();dv.currentTime=0;dv.play().catch(()=>{});} else setTimeout(()=>{if(!B.classList.contains('demo'))dv.pause()},650); }
+  if(on){demoSrc();dv.currentTime=0;dv.play().catch(()=>{});musPlay();} else {musStop();setTimeout(()=>{if(!B.classList.contains('demo'))dv.pause()},650);} }
 document.getElementById('demoBtn').onclick=e=>{e.stopPropagation();demo(true)};
 document.getElementById('slidesBtn').onclick=e=>{e.stopPropagation();demo(false)};
 addEventListener('keydown',e=>{
   const d=B.classList.contains('demo');
   if(e.key==='d'||e.key==='D'){e.stopImmediatePropagation();demo(!d);return;}
+  if(e.key==='M'&&e.shiftKey){e.stopImmediatePropagation();mf.click();return;}
+  if(e.key==='m'){e.stopImmediatePropagation();musToggle();return;}
   if(d){ if(e.key==='f'||e.key==='F')return; e.preventDefault();e.stopImmediatePropagation();
     if(['Escape','ArrowRight','PageDown',' ','Enter','ArrowDown','ArrowLeft','PageUp','ArrowUp','Backspace'].includes(e.key))demo(false); }
 },true);
