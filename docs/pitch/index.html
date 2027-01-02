@@ -208,6 +208,8 @@ body:not(.idle) #demoBtn{opacity:1}
 #demo{position:fixed;inset:0;z-index:40;background:#000;display:grid;place-items:center;opacity:0;visibility:hidden;transition:opacity .6s var(--ease),visibility 0s .6s}
 body.demo #demo{opacity:1;visibility:visible;transition:opacity .6s var(--ease)}
 #demo video{width:100%;height:100%;object-fit:contain}
+#musCredit{position:fixed;right:1.6vh;bottom:.7vh;z-index:41;font:700 1.15vh Nunito;letter-spacing:.03em;color:#fff;opacity:.5;pointer-events:none;display:none}
+body.demo #musCredit{display:block}
 #slidesBtn{position:fixed;left:14px;bottom:12px;z-index:41;display:flex;align-items:center;gap:8px;height:34px;padding:0 14px;border-radius:99px;border:1px solid rgba(242,193,78,.6);background:rgba(10,38,36,.85);color:var(--gold);font:800 12px Nunito;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;opacity:0;visibility:hidden;transition:opacity .4s}
 #slidesBtn::before{content:"";width:12px;height:9px;border:2px solid currentColor;border-radius:2px}
 body.demo:not(.idle) #slidesBtn{opacity:1;visibility:visible}
@@ -343,7 +345,7 @@ body.demo:not(.idle) #musBtn{opacity:1;visibility:visible}
       <div><b>Muhammad Aiman bin Azlan</b>Student</div>
       <div><b>Madam Nor Hafizah binti Abdul Razak</b>Supervisor</div>
     </div>
-    <div class="credit fx" data-at="1" style="--dl:1s">Photos: IRRI (2024), PaddyDoctor · Video: Pexels · Demo music: MUSIC4VIDEO</div>
+    <div class="credit fx" data-at="1" style="--dl:1s">Photos: IRRI (2024), PaddyDoctor · Video: Pexels</div>
   </section>
 
   <!-- BACKUP 1: per-class -->
@@ -392,6 +394,7 @@ body.demo:not(.idle) #musBtn{opacity:1;visibility:visible}
 </div>
 <div id="prog"></div>
 <button id="demoBtn" title="Play demo video (D)">Demo</button>
+<div id="musCredit">Music: MUSIC4VIDEO</div>
 <div id="demo"><video id="demoVid" muted loop playsinline preload="auto" src="demo.mp4"></video></div>
 <button id="musBtn" title="Music on/off (M). Shift+M picks a music file">♪ Music</button>
 <input id="musFile" type="file" accept="audio/*" hidden>
