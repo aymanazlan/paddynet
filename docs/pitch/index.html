@@ -200,6 +200,18 @@ body:not(.idle) .ui{opacity:1}
 #notes{position:fixed;left:50%;bottom:52px;translate:-50% 0;width:min(920px,92vw);background:rgba(6,18,16,.95);border:1px solid rgba(255,255,255,.15);border-radius:14px;padding:14px 18px;font:400 18px/1.5 Nunito;z-index:30;display:none}
 #notes.show{display:block}
 #notes b{display:block;color:var(--gold);font-size:11px;letter-spacing:.16em;text-transform:uppercase;margin-bottom:4px}
+
+/* demo video mode */
+#demoBtn{position:fixed;left:14px;bottom:12px;z-index:22;display:flex;align-items:center;gap:8px;height:34px;padding:0 14px 0 12px;border-radius:99px;border:1px solid rgba(155,225,93,.55);background:rgba(10,38,36,.85);color:var(--lime);font:800 12px Nunito;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;opacity:0;transition:opacity .4s}
+#demoBtn::before{content:"";border-left:9px solid currentColor;border-top:6px solid transparent;border-bottom:6px solid transparent}
+body:not(.idle) #demoBtn{opacity:1}
+#demo{position:fixed;inset:0;z-index:40;background:#000;display:grid;place-items:center;opacity:0;visibility:hidden;transition:opacity .6s var(--ease),visibility 0s .6s}
+body.demo #demo{opacity:1;visibility:visible;transition:opacity .6s var(--ease)}
+#demo video{width:100%;height:100%;object-fit:contain}
+#slidesBtn{position:fixed;left:14px;bottom:12px;z-index:41;display:flex;align-items:center;gap:8px;height:34px;padding:0 14px;border-radius:99px;border:1px solid rgba(242,193,78,.6);background:rgba(10,38,36,.85);color:var(--gold);font:800 12px Nunito;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;opacity:0;visibility:hidden;transition:opacity .4s}
+#slidesBtn::before{content:"";width:12px;height:9px;border:2px solid currentColor;border-radius:2px}
+body.demo:not(.idle) #slidesBtn{opacity:1;visibility:visible}
+body.demo #demoBtn,body.demo .ui,body.demo #prog,body.demo #notes{display:none}
 </style>
 </head>
 <body data-s="0" data-st="0">
@@ -375,6 +387,9 @@ body:not(.idle) .ui{opacity:1}
 
 </div>
 <div id="prog"></div>
+<button id="demoBtn" title="Play demo video (D)">Demo</button>
+<div id="demo"><video id="demoVid" muted loop playsinline preload="auto" src="demo.mp4"></video></div>
+<button id="slidesBtn" title="Back to slides (D or Esc)">Slides</button>
 <div class="ui"><span id="count">01 / 06</span><button id="nb" title="Speaker notes (N)">N</button><button id="fb" title="Full screen (F)">⤢</button><button id="pb">‹</button><button id="xb">›</button></div>
 <div id="notes"><b>Speaker notes</b><span id="nt"></span></div>
 <script>
@@ -429,6 +444,20 @@ function next(){ if(st<steps(s)-1) go(s,st+1); else go(s+1,0); }
 function prev(){ if(st>0) go(s,st-1); else if(s>0) go(s-1,steps(s-1)-1); }
 const notes=document.getElementById('notes');
 const fs=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{});
+const dv=document.getElementById('demoVid');
+function demoSrc(){ if(dv.src) return; const e=document.getElementById('demo64');
+  if(e){const b=atob(e.textContent.trim()),u=new Uint8Array(b.length);for(let k=0;k<b.length;k++)u[k]=b.charCodeAt(k);dv.src=URL.createObjectURL(new Blob([u],{type:'video/mp4'}));}
+  else dv.src='demo.mp4'; }
+function demo(on){ B.classList.toggle('demo',on);
+  if(on){demoSrc();dv.currentTime=0;dv.play().catch(()=>{});} else setTimeout(()=>{if(!B.classList.contains('demo'))dv.pause()},650); }
+document.getElementById('demoBtn').onclick=e=>{e.stopPropagation();demo(true)};
+document.getElementById('slidesBtn').onclick=e=>{e.stopPropagation();demo(false)};
+addEventListener('keydown',e=>{
+  const d=B.classList.contains('demo');
+  if(e.key==='d'||e.key==='D'){e.stopImmediatePropagation();demo(!d);return;}
+  if(d){ if(e.key==='f'||e.key==='F')return; e.preventDefault();e.stopImmediatePropagation();
+    if(['Escape','ArrowRight','PageDown',' ','Enter','ArrowDown','ArrowLeft','PageUp','ArrowUp','Backspace'].includes(e.key))demo(false); }
+},true);
 addEventListener('keydown',e=>{
   if(['ArrowRight','PageDown',' ','Enter','ArrowDown'].includes(e.key)){e.preventDefault();next();}
   else if(['ArrowLeft','PageUp','Backspace','ArrowUp'].includes(e.key)){e.preventDefault();prev();}
